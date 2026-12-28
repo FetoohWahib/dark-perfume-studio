@@ -32,10 +32,18 @@
       if (s.getAttribute('data-mode') === 'enter') {
         p = clamp01((vh - r.top) / (vh * 0.8));
       } else {
-        total = Math.max(1, s.offsetHeight - vh);
-        p = clamp01(-r.top / total);
+        total = Math.max(1, s.offsetHeight);
+        p = clamp01((vh - r.top) / total);
       }
       s.style.setProperty('--p', p.toFixed(4));
+      if (s.hasAttribute('data-count-scene')) {
+        var cp = clamp01((p - 0.12) / 0.5), nums = s.querySelectorAll('[data-count]');
+        for (var k = 0; k < nums.length; k++) {
+          var target = +nums[k].getAttribute('data-count');
+          var val = String(Math.round(target * cp));
+          if (nums[k].textContent !== val) nums[k].textContent = val;
+        }
+      }
     }
     var speed = mob ? 0.04 : 0.08;
     for (i = 0; i < parallax.length; i++) {

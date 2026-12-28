@@ -645,7 +645,7 @@ html[lang="ar"] .cta-title{font-family:'Cairo',sans-serif;font-weight:900;line-h
   .js-motion .hero-title{transform:translate3d(0,calc(var(--p,0) * -34px),0)}
   .js-motion .big-line{transform:translate3d(0,calc((1 - var(--p,0)) * 46px + var(--i,0) * 8px),0)}
   .js-motion .panel{
-    transform:translate3d(0,calc((1 - var(--p,0)) * 120px + var(--i,0) * 18px),0);
+    transform:translate3d(calc((1 - var(--rp,0)) * var(--dir,1) * 46vw),0,0) rotate(calc((1 - var(--rp,0)) * var(--rot,0deg)));
   }
   .js-motion .hero-img-b{opacity:calc(var(--p,0) * 1.4 - .15)}
 }
@@ -696,6 +696,140 @@ html[lang="ar"] .panel-title{font-size:clamp(24px,2.8vw,44px)}
 .scene-cta .cta-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,rgba(0,0,0,.35),rgba(0,0,0,.92))}
 .js-motion .scene-cta .cta-bg img{transform:translate3d(0,calc(var(--p,0) * -14vh),0) scale(calc(1 + var(--p,0) * .08))}
 .scene-cta .scene-inner{position:relative;z-index:1}
+
+/* مشهد الكلام: زجاجة شبحية بتوازن الفراغ وتتحرك مع السكرول */
+.scene-about .about-visual{
+  position:absolute;top:50%;inset-inline-end:0;transform:translateY(-50%);
+  width:min(30vw,420px);pointer-events:none;z-index:0;opacity:.85;
+  -webkit-mask-image:linear-gradient(270deg,#000 20%,transparent 100%);
+  mask-image:linear-gradient(270deg,#000 20%,transparent 100%);
+}
+.scene-about .about-visual img{width:100%;height:auto;display:block;opacity:.42;filter:grayscale(.15) contrast(1.05)}
+.js-motion .scene-about .about-visual{transform:translate3d(0,calc(-50% + var(--p,0) * -8vh),0)}
+@media (max-width:992px){
+  .scene-about .about-visual{width:58vw;top:auto;bottom:-4vh;inset-inline-end:-16vw;opacity:.55}
+  .scene-about .about-visual img{opacity:.32}
+}
+
+/* ===== v5: مشاهد أكتر + إيقاع أسرع ===== */
+.scene{height:130vh}
+.scene-hero{height:170vh}
+.scene-panels{height:170vh}
+.scene-count{height:120vh}
+.scene-spin{height:120vh}
+.scene-ticker{height:110vh}
+.scene-cart{height:120vh}
+
+/* خط دهبي بيمسح على رأس كل مشهد = قطع سريع */
+.p-head{position:relative}
+.p-head::after{
+  content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:var(--gold);
+  transform:scaleX(var(--pw,1));transform-origin:var(--dir,1) 50%;opacity:.9;
+}
+.js-motion [data-scene]{--pw:clamp(0, calc(var(--p,0) * 4), 1)}
+
+/* الأرقام */
+.count-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,34px);margin-top:clamp(24px,7vh,84px);border-top:1px solid var(--hair);padding-top:clamp(18px,4vh,40px)}
+.count-item{display:flex;flex-direction:column;gap:6px;opacity:var(--rp,1);transform:translate3d(0,calc((1 - var(--rp,1)) * 40px),0)}
+.js-motion .count-item{--rp:clamp(0, calc((var(--p,0) - .12 - var(--i,0) * .06) / .18), 1)}
+.count-num{font-family:var(--display);font-size:clamp(56px,14vw,210px);line-height:.9;color:var(--gold);font-variant-numeric:tabular-nums}
+html[lang="ar"] .count-num{font-family:'Cairo',sans-serif;font-weight:900}
+.count-unit{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--fg)}
+.count-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dim2);text-transform:uppercase}
+.count-note{margin-top:clamp(18px,5vh,44px);color:var(--dim);max-width:56ch;line-height:1.95;font-size:clamp(14px,1.3vw,19px)}
+
+/* كلوز أب */
+.spin-stage{position:relative;margin-top:clamp(16px,4vh,48px);perspective:900px;overflow:hidden}
+.spin-img{
+  display:block;width:100%;max-height:58vh;object-fit:contain;
+  transform:rotateY(calc(var(--p,0) * 26deg - 13deg)) scale(calc(1 + var(--p,0) * .06));
+  transform-origin:50% 60%;will-change:transform;
+}
+.spin-sweep{
+  position:absolute;top:0;bottom:0;width:1px;left:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent,var(--gold),transparent);opacity:.55;
+  transform:translate3d(calc(var(--p,0) * 100vw),0,0);
+}
+.spin-copy{display:flex;flex-direction:column;gap:6px;margin-top:clamp(12px,3vh,28px)}
+.spin-title{margin:0;font-family:var(--display);font-size:clamp(30px,6vw,86px);line-height:1.1}
+html[lang="ar"] .spin-title{font-family:'Cairo',sans-serif;font-weight:900}
+.spin-sub{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--dim2)}
+
+/* شريط الأسعار */
+.ticker{margin-top:clamp(20px,5vh,56px);overflow:hidden;border-block:1px solid var(--hair);padding:clamp(12px,2vw,22px) 0}
+.ticker-title{margin:clamp(20px,5vh,48px) 0 0;font-family:var(--display);font-size:clamp(28px,5vw,74px);line-height:1.1}
+html[lang="ar"] .ticker-title{font-family:'Cairo',sans-serif;font-weight:900}
+.ticker-track{display:flex;gap:clamp(10px,1.6vw,22px);width:max-content;will-change:transform;
+  transform:translate3d(calc(var(--p,0) * -1 * max(0px, 100% - 100vw)),0,0)}
+.chip{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--hair);padding:clamp(12px,1.6vw,22px) clamp(16px,2.2vw,30px);
+  font-family:var(--mono);font-size:clamp(11px,1.1vw,15px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.chip b{color:var(--gold);font-weight:400}
+.ticker-note{margin-top:clamp(12px,3vh,26px);color:var(--dim2);font-size:13px}
+
+/* لحظة السلة */
+.cart-stage{margin-top:clamp(20px,5vh,56px);display:flex;flex-direction:column;gap:0}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:clamp(18px,3.4vh,40px) 0;border-bottom:1px solid var(--hair);font-size:clamp(16px,2vw,30px);
+  opacity:var(--rr,1);transform:translate3d(calc((1 - var(--rr,1)) * 60px),0,0)}
+.js-motion .cart-row{--rr:clamp(0, calc((var(--p,0) - .10 - var(--i,0) * .08) / .16), 1)}
+.cart-total{display:flex;justify-content:space-between;align-items:center;padding-top:clamp(22px,4vh,44px);
+  font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--fg)}
+.cart-total span:last-child{font-family:var(--display);font-size:clamp(34px,6vw,96px);color:var(--gold);letter-spacing:0}
+html[lang="ar"] .cart-total span:last-child{font-family:'Cairo',sans-serif;font-weight:900}
+
+@media (max-width:992px){
+  .scene{height:118vh}
+  .scene-hero{height:150vh}
+  .scene-panels{height:150vh}
+  .count-grid{grid-template-columns:repeat(3,1fr);gap:10px}
+  .count-num{font-size:clamp(34px,13vw,64px)}
+  .count-note{font-size:13px}
+  .spin-img{max-height:40vh}
+  .chip{font-size:10px;padding:8px 12px}
+}
+
+/* ===== v5: مايكرو-إنتراكشنز (كلها transform/opacity + CSS) ===== */
+
+/* ١) ضغط مطوّل على "أضف للسلة": الزرار بيتملأ دهبي مع تقدّم الضغط */
+.btn-gold[onclick*="addFromCard"]{position:relative;overflow:hidden;isolation:isolate}
+.btn-gold[onclick*="addFromCard"]::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:var(--gold,#c9a227);
+  transform:scaleX(var(--hold,0));transform-origin:right 50%;
+  opacity:0;transition:opacity .2s ease;
+}
+.btn-gold.is-holding::before{opacity:.55}
+.btn-gold.is-holding{color:#fff;border-color:var(--gold,#c9a227)}
+.btn-gold.is-done::before{opacity:.85;transform:scaleX(1)}
+.btn-gold.is-holding{animation:holdPulse .9s ease-in-out infinite}
+@keyframes holdPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,0)}50%{box-shadow:0 0 0 4px rgba(201,162,39,.18)}}
+
+/* ٢) السلة: العناصر بتتكدّس بحركة ناعمة */
+#cartItems > *{transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .32s ease}
+#cartItems > .stack-in{opacity:0;transform:translate3d(0,-14px,0) scale(.97)}
+#cartItems > .stack-in.is-in{opacity:1;transform:none}
+
+/* ٣) تحميل صور المنتجات: شيمر بدل فراغ */
+.card-img-clip{position:relative}
+.card-img-clip::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,.04) 20%,rgba(255,255,255,.10) 45%,rgba(255,255,255,.04) 70%);
+  background-size:220% 100%;animation:skelShimmer 1.35s linear infinite;
+  transition:opacity .4s ease;
+}
+.card-img-clip.is-loaded::after{opacity:0;animation:none}
+@keyframes skelShimmer{0%{background-position:120% 0}100%{background-position:-40% 0}}
+
+/* ٤) فيدباك لايف في فورم البيانات */
+.auth-container input{transition:border-color .2s ease,box-shadow .2s ease}
+.auth-container input.ok{border-color:rgba(60,200,120,.65);box-shadow:0 0 0 2px rgba(60,200,120,.14)}
+.auth-container input.bad{border-color:rgba(235,90,90,.6);box-shadow:0 0 0 2px rgba(235,90,90,.12)}
+
+@media (prefers-reduced-motion:reduce){
+  .btn-gold.is-holding{animation:none}
+  .card-img-clip::after{animation:none}
+  #cartItems > *{transition:none}
+}
 
     </style>
 </head>
@@ -772,10 +906,43 @@ html[lang="ar"] .panel-title{font-size:clamp(24px,2.8vw,44px)}
             </div>
         </section>
 
-        <!-- S.02 — عن دارك: كلام بيتكشف سطر ورا سطر -->
+                <!-- S.02 — الأرقام -->
+        <section class="scene scene-count" data-scene="count" data-count-scene>
+            <div class="scene-pin">
+                <div class="wrap scene-inner">
+                    <div class="p-head"><span class="p-num">P.02</span><span>NUMBERS</span><span>DARK / EST. 2024</span></div>
+                    <div class="count-grid">
+                        <div class="count-item" style="--i:0"><span class="count-num" data-count="30">0</span><span class="count-unit">مل</span><span class="count-lbl">أصغر حجم</span></div>
+                        <div class="count-item" style="--i:1"><span class="count-num" data-count="100">0</span><span class="count-unit">مل</span><span class="count-lbl">أكبر حجم</span></div>
+                        <div class="count-item" style="--i:2"><span class="count-num" data-count="27">0</span><span class="count-unit">محافظة</span><span class="count-lbl">شحن لكل مصر</span></div>
+                    </div>
+                    <p class="count-note">ثلاث أحجام، شحن لكل محافظات مصر، والدفع عند الاستلام.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- S.03 — كلوز أب على الزجاجة -->
+        <section class="scene scene-spin" data-scene="spin">
+            <div class="scene-pin">
+                <div class="wrap scene-inner">
+                    <div class="p-head"><span class="p-num">P.03</span><span>CLOSE UP</span><span>30 / 50 / 100 ML</span></div>
+                    <div class="spin-stage">
+                        <img class="spin-img" src="https://fetoohwahib.github.io/dark-perfume/images/6-hero-v2.webp" alt="" loading="lazy" decoding="async">
+                        <span class="spin-sweep"></span>
+                    </div>
+                    <div class="spin-copy">
+                        <h3 class="spin-title">التفاصيل هي الفرق</h3>
+                        <span class="spin-sub">AUTHENTIC · ORIGINAL BOTTLE</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- S.02 — عن دارك: كلام بيتكشف سطر ورا سطر -->
         <section class="scene scene-about" data-scene="about">
             <div class="scene-pin">
                 <div class="bg-word" aria-hidden="true">DARK · DARK · DARK</div>
+                <div class="about-visual" aria-hidden="true"><img src="https://fetoohwahib.github.io/dark-perfume/images/6-hero-v2.webp" alt="" loading="lazy" decoding="async"></div>
                 <div class="wrap scene-inner">
                     <div class="p-head">
                         <span class="p-num">P.01</span>
@@ -827,7 +994,29 @@ html[lang="ar"] .panel-title{font-size:clamp(24px,2.8vw,44px)}
             </div>
         </section>
 
-        <!-- S.04 — المنتجات -->
+                <!-- S.06 — شريط الأسعار -->
+        <section class="scene scene-ticker" data-scene="ticker">
+            <div class="scene-pin">
+                <div class="wrap scene-inner">
+                    <div class="p-head"><span class="p-num">P.05</span><span>PRICES</span><span>SIZES / EGP</span></div>
+                    <h2 class="ticker-title">الأسعار والأحجام</h2>
+                    <div class="ticker">
+                        <div class="ticker-track">
+                            <span class="chip">30 ML <b>متاح</b></span>
+                            <span class="chip">50 ML <b>الأكثر طلباً</b></span>
+                            <span class="chip">100 ML <b>أوفر</b></span>
+                            <span class="chip">بلو دي شانيل <b>1200 ج.م</b></span>
+                            <span class="chip">سترونجر ويذ يو <b>1100 ج.م</b></span>
+                            <span class="chip">مضاوي <b>11000 ج.م</b></span>
+                            <span class="chip">دفع عند الاستلام <b>0 رسوم</b></span>
+                        </div>
+                    </div>
+                    <p class="ticker-note">الأسعار حسب الحجم — بتتحدّد في صفحة العطر.</p>
+                </div>
+            </div>
+        </section>
+
+<!-- S.04 — المنتجات -->
         <section class="scene scene-products" id="productsSection" data-scene="products" data-mode="enter">
             <div class="scene-pin">
                 <div class="wrap scene-inner">
@@ -846,7 +1035,21 @@ html[lang="ar"] .panel-title{font-size:clamp(24px,2.8vw,44px)}
             </div>
         </section>
 
-        <!-- S.05 — الطلب -->
+                <!-- S.08 — لحظة السلة -->
+        <section class="scene scene-cart" data-scene="cart">
+            <div class="scene-pin">
+                <div class="wrap scene-inner">
+                    <div class="p-head"><span class="p-num">P.07</span><span>CART</span><span>2 ITEMS</span></div>
+                    <div class="cart-stage">
+                        <div class="cart-row" style="--i:0"><span>بلو دي شانيل · 100 مل</span><span>1200 ج.م</span></div>
+                        <div class="cart-row" style="--i:1"><span>سترونجر ويذ يو · 50 مل</span><span>1100 ج.م</span></div>
+                        <div class="cart-total"><span>الإجمالي</span><span>2300 ج.م</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- S.05 — الطلب -->
         <section class="scene scene-cta" data-scene="cta">
             <div class="scene-pin">
                 <div class="cta-bg"><img src="https://fetoohwahib.github.io/dark-perfume/images/6-hero-v2.webp" alt="" aria-hidden="true" loading="lazy"></div>
@@ -2107,5 +2310,6 @@ html[lang="ar"] .panel-title{font-size:clamp(24px,2.8vw,44px)}
         init();
     </script>
 <script src="motion.js" defer></script>
+<script src="micro.js" defer></script>
 </body>
 </html>
