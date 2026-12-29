@@ -33,6 +33,7 @@
   var word = root.querySelector('.ms-word');
   var blob = root.querySelector('.ms-blob');
   var copies = [].slice.call(root.querySelectorAll('.ms-copy'));
+  var stageEl = root.querySelector('.ms-stage');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var goal = 0, s = 0, running = false;
 
@@ -52,14 +53,17 @@
     word.style.transform = 'translate(-50%,-50%) translate3d(' + (-p * 4).toFixed(2) + 'vw,0,0)';
     blob.style.transform = 'translate(-50%,-50%) scale(' + (1 + p * 0.06).toFixed(3) + ')';
     var last = copies.length - 1;
+    var onCopy = null;
     copies.forEach(function (c, i) {
       var w = (i === last)
         ? windowOn(p, i - 0.45, i - 0.2, 99, 100)
         : windowOn(p, i - 0.45, i - 0.2, i + 0.2, i + 0.45);
+      if (w > 0.5) onCopy = c;
       c.classList.toggle('is-on', w > 0.5);
       c.style.opacity = w;
       c.style.transform = (c.classList.contains('ms-copy--two') ? 'translateY(-50%) ' : '') + 'translate3d(0,' + ((1 - w) * 14).toFixed(1) + 'px,0)';
     });
+    if (stageEl) stageEl.classList.toggle('is-grid', !!(onCopy && onCopy.classList.contains('ms-copy--grid')));
     syncTheme();
   }
 
