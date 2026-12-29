@@ -16,6 +16,13 @@
     var three = stage.querySelector('.ms-copy--three');
     stage.insertBefore(d, three || null);
   }
+  /* الصفحة بتبني المنتجات قبل ما السكربت ده يشتغل — نعيد البناء بعد الحقن */
+  function rebuild() {
+    try { if (typeof window.renderProducts === 'function') window.renderProducts(); } catch (e) {}
+    try { if (typeof window.renderShop === 'function') window.renderShop(); } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(rebuild, 0); });
+  else setTimeout(rebuild, 0);
 })();
 
 /* محرك واحد: السكرول بيحدد رقم، الرقم بيتهدّى، والزجاجة والنص والكلمة بيقروا منه */
