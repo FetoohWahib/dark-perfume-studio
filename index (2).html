@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="ms-light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>DARK — عطور فاخرة أصلية في مصر</title>
+    <meta name="description" content="دارك Dark Perfume — عطور أصلية من أشهر الماركات العالمية بأحجام 30 و50 و100 مل، أسعار مناسبة، دفع عند الاستلام، وتوصيل لكل محافظات مصر.">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://fetoohwahib.github.io/dark-perfume/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="https://fetoohwahib.github.io/dark-perfume/images/favicon-512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://fetoohwahib.github.io/dark-perfume/images/favicon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@300;400;700;900&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <style>
+/* ===== DARK — reference build (surya-aditya structure) ===== */
+:root{
+  --bg:#000;
+  --fg:#fff;
+  --dim:rgba(255,255,255,.55);
+  --dim2:rgba(255,255,255,.38);
+  --hair:rgba(255,255,255,.16);
+  --hair2:rgba(255,255,255,.10);
+  --gold:#c9a227;
+  --gold-main:#c9a227;
+  --gold-dark:#8a6a1f;
+  --gold-soft:#e3c46a;
+  --surface:#000;
+  --surface-2:#0a0a0a;
+  --bg-color:#000;
+  --card-bg:#000;
+  --text-main:#fff;
+  --text-muted:rgba(255,255,255,.55);
+  --transition:.35s cubic-bezier(.22,1,.36,1);
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --display:'Anton','Cairo',sans-serif;
+  --body:'Cairo',system-ui,sans-serif;
+  --pad:clamp(16px,3.4vw,56px);
+  --maxw:1680px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--body);
+  font-weight:400;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit}
+::selection{background:var(--gold);color:#000}
+html[dir="rtl"] body{text-align:right}
+html[dir="ltr"] body{text-align:left}
+
+/* ---- shared micro type ---- */
+.mono,.p-label,.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--dim);
+}
+.hair{height:1px;background:var(--hair);width:100%;border:0}
+
+/* ================= HEADER ================= */
+#mainHeader{
+  position:fixed;inset-inline:0;top:0;z-index:900;
+  display:flex;align-items:center;gap:clamp(14px,2.2vw,40px);
+  height:66px;padding:0 var(--pad);
+  background:rgba(0,0,0,.86);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--hair);
+}
+.logo-area{display:flex;align-items:center;gap:10px;cursor:pointer;flex:0 0 auto}
+.logo-area img{width:26px;height:26px;border-radius:0;opacity:.95}
+.logo-text{
+  font-family:var(--display);font-size:20px;letter-spacing:.14em;
+  text-transform:uppercase;line-height:1;
+}
+.nav-menu{
+  display:flex;align-items:center;gap:clamp(14px,2vw,34px);
+  list-style:none;margin:0;padding:0;flex:1 1 auto;min-width:0;
+}
+.nav-menu a{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--dim);white-space:nowrap;
+  padding:6px 0;border-bottom:1px solid transparent;transition:color var(--transition),border-color var(--transition);
+}
+.nav-menu a:hover{color:#fff}
+.nav-menu a.active{color:#fff;border-bottom-color:var(--gold)}
+.header-actions{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);flex:0 0 auto}
+.action-btn{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;border:1px solid var(--hair);padding:9px 16px;background:transparent;
+  transition:border-color var(--transition),color var(--transition),background var(--transition);
+  white-space:nowrap;
+}
+.action-btn:hover{border-color:var(--gold);color:var(--gold)}
+.lang-btn{min-width:52px;text-align:center;border-color:transparent;padding:9px 6px;color:var(--dim)}
+.lang-btn:hover{color:#fff}
+.cart-trigger{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border:1px solid transparent;cursor:pointer;
+  transition:border-color var(--transition),color var(--transition);color:#fff;
+}
+.cart-trigger:hover{border-color:var(--hair)}
+.cart-trigger svg{width:19px;height:19px;stroke-width:1.5}
+.cart-count{
+  position:absolute;top:-2px;inset-inline-end:-4px;
+  min-width:16px;height:16px;padding:0 3px;border-radius:999px;
+  background:var(--gold);color:#000;font-family:var(--mono);
+  font-size:9px;line-height:16px;text-align:center;font-weight:500;
+}
+.menu-toggle{display:none;flex-direction:column;gap:5px;padding:10px 4px;cursor:pointer}
+.menu-toggle span{display:block;width:22px;height:1px;background:#fff}
+.mobile-menu{
+  position:fixed;inset:0;z-index:950;background:#000;
+  display:none;flex-direction:column;justify-content:center;
+  gap:4px;padding:0 var(--pad);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu-brand{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dim2);margin-bottom:28px}
+.mobile-menu a{
+  font-family:var(--display);font-size:clamp(28px,9vw,44px);line-height:1.15;
+  padding:10px 0;border-bottom:1px solid var(--hair2);color:#fff;
+}
+.mobile-menu a.active{color:var(--gold)}
+.mobile-menu .action-btn{margin-top:26px;width:100%;text-align:center}
+
+/* ================= PAGES ================= */
+.page-view{display:block}
+#homePage{padding-top:66px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.section-container{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.section-ornament{display:none}
+.section-title{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(34px,7vw,96px);line-height:.95;letter-spacing:-.01em;
+  margin:0 0 10px;
+}
+html[lang="ar"] .section-title{font-family:'Cairo',sans-serif;font-weight:900;letter-spacing:0;line-height:1.24;padding-bottom:6px}
+.section-subtitle{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:18px 0 clamp(28px,4vw,52px)}
+
+/* ---- section head (P.01 row) ---- */
+.p-head{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+  margin-bottom:clamp(26px,4vw,56px);
+}
+.p-head span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.p-head .p-num{color:#fff}
+
+/* ================= HERO ================= */
+.hero{position:relative;padding-top:clamp(22px,3vw,40px)}
+.hero-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-bottom:18px;
+}
+.hero-meta span{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim2)}
+.hero-title{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(44px,10.4vw,172px);line-height:.9;letter-spacing:-.02em;
+  margin:0;text-transform:uppercase;
+}
+html[lang="ar"] .hero-title{font-family:'Cairo',sans-serif;font-weight:900;letter-spacing:0;line-height:1.06;font-size:clamp(34px,8.2vw,132px)}
+.hero-title span{color:var(--gold)}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(18px,3vw,48px);
+  align-items:center;margin-top:clamp(20px,3vw,52px);
+}
+.hero-text{order:1}
+.hero-desc{
+  font-size:clamp(13px,1.1vw,16px);line-height:1.9;color:var(--dim);
+  max-width:40ch;margin:0 0 26px;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn-line{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  border:1px solid var(--hair);padding:14px 22px;color:#fff;background:transparent;
+  transition:border-color var(--transition),color var(--transition);display:inline-block;
+}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.hero-visual{order:2;position:relative;display:flex;justify-content:center;align-items:center}
+.hero-visual .perfume-stage{position:relative;display:block}
+.perfume-float,.perfume-card-3d,.perfume-img-wrap{display:block;position:relative}
+.hero-visual img{
+  width:auto;max-width:100%;height:auto;max-height:min(52vh,520px);object-fit:contain;object-position:center;
+}
+.hero-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+  margin-top:clamp(22px,3vw,46px);padding:12px 0;flex-wrap:wrap;
+}
+.hero-strip span{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim2)}
+
+/* ================= PRODUCT GRID ================= */
+.grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0;
+  border-top:1px solid var(--hair2);
+}
+.grid.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{
+  display:flex;flex-direction:column;gap:0;
+  padding:clamp(14px,1.6vw,22px);
+  border-bottom:1px solid var(--hair2);
+  border-inline-end:1px solid var(--hair2);
+  background:transparent;border-radius:0;box-shadow:none;
+  position:relative;
+}
+.grid > .card:nth-child(3n){border-inline-end:0}
+.grid.grid-2 > .card:nth-child(2n){border-inline-end:0}
+.card.is-out{opacity:.45}
+.card-img-wrapper{position:relative;overflow:hidden;cursor:pointer;background:#050505}
+.card-img-clip{overflow:hidden}
+.card-img{
+  width:100%;aspect-ratio:1/1.16;object-fit:cover;
+  transition:transform .7s cubic-bezier(.22,1,.36,1),filter .5s;
+  filter:grayscale(.15) contrast(1.02);
+}
+.card:hover .card-img{transform:scale(1.03);filter:grayscale(0) contrast(1.05)}
+.card-frame{display:none}
+.badge-out{
+  position:absolute;top:10px;inset-inline-start:10px;z-index:2;
+  font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  color:#000;background:var(--gold);padding:4px 8px;
+}
+.card-title{
+  font-size:clamp(15px,1.25vw,19px);font-weight:700;line-height:1.4;
+  margin:16px 0 2px;cursor:pointer;transition:color var(--transition);
+}
+.card-title:hover{color:var(--gold)}
+.card-latin{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim2);display:block;margin-bottom:10px;
+}
+.card-price{
+  font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--gold);
+  margin:0 0 12px;
+}
+.size-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.size-hint{
+  font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim2);margin-inline-end:4px;
+}
+.size-pill{
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+  border:1px solid var(--hair);padding:5px 9px;color:var(--dim);
+  background:transparent;transition:all var(--transition);
+}
+.size-pill:hover:not(.disabled){border-color:#fff;color:#fff}
+.size-pill.active{border-color:var(--gold);color:var(--gold)}
+.size-pill.disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.btn-gold{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  background:var(--gold);color:#000;border:1px solid var(--gold);
+  padding:13px 20px;font-weight:500;transition:background var(--transition),color var(--transition);
+}
+.btn-gold:hover{background:transparent;color:var(--gold)}
+.btn-gold:disabled{opacity:.35;cursor:not-allowed}
+.card .btn-gold{margin-top:auto;width:100%;padding:12px 14px;background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.card .btn-gold:hover{background:var(--gold);color:#000}
+
+/* ================= SHOP TOOLS ================= */
+#productsPage{padding-top:66px}
+.shop-tools{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(14px,3vw,40px);flex-wrap:wrap;margin-bottom:18px}
+.shop-search{
+  flex:1 1 260px;min-width:200px;
+  background:transparent;border:0;border-bottom:1px solid var(--hair);
+  color:#fff;padding:12px 2px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  outline:none;transition:border-color var(--transition);
+}
+.shop-search::placeholder{color:var(--dim2);letter-spacing:.12em}
+.shop-search:focus{border-bottom-color:var(--gold)}
+.shop-filters{flex:0 1 auto;min-width:0;max-width:100%}
+.filter-row{
+  display:flex;align-items:center;gap:8px;overflow-x:auto;
+  scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px;
+}
+.filter-row::-webkit-scrollbar{display:none}
+.chip{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--hair);color:var(--dim);padding:8px 12px;white-space:nowrap;
+  background:transparent;transition:all var(--transition);
+}
+.chip:hover{border-color:#fff;color:#fff}
+.chip.active{border-color:var(--gold);color:var(--gold)}
+.grid-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border:1px solid var(--hair);color:var(--dim);flex:0 0 auto;
+}
+.grid-toggle svg{width:14px;height:14px}
+.grid-toggle.active{border-color:var(--gold);color:var(--gold)}
+.shop-count{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim2);margin:0 0 18px;
+}
+.shop-empty{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--dim);padding:40px 0;text-align:center}
+
+/* ================= ABOUT ================= */
+#aboutPage{padding-top:66px}
+.about-card{border-top:1px solid var(--hair);padding:clamp(22px,3vw,44px) 0;max-width:78ch}
+.about-card h3{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 14px;font-weight:500;
+}
+.about-card p{color:var(--dim);font-size:15px;line-height:1.95;margin:0 0 16px}
+
+/* ================= FOOTER ================= */
+#aboutFooter{
+  border-top:1px solid var(--hair);margin-top:clamp(50px,8vw,120px);
+  padding:clamp(34px,5vw,64px) var(--pad) 0;
+}
+.footer-content{
+  max-width:var(--maxw);margin:0 auto;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(22px,4vw,60px);
+}
+.footer-col h3{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--dim2);margin:0 0 16px;font-weight:400;
+}
+.footer-col p,.footer-col a{color:var(--dim);font-size:13px;line-height:2;display:block;margin:0 0 2px}
+.footer-col a:hover{color:var(--gold)}
+.footer-col .contact-line{margin:0 0 4px}
+.footer-col .num{font-family:var(--mono);letter-spacing:.06em}
+.footer-bottom{
+  max-width:var(--maxw);margin:clamp(30px,4vw,56px) auto 0;
+  border-top:1px solid var(--hair2);padding:16px 0 22px;
+}
+.footer-bottom p{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2);margin:0}
+
+/* ================= DETAIL OVERLAY ================= */
+.detail-overlay{
+  position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;
+  padding:clamp(12px,3vw,48px);overflow-y:auto;
+}
+.detail-overlay.open{display:flex}
+.detail-card{
+  position:relative;width:100%;max-width:1180px;
+  display:grid;grid-template-columns:1fr 1fr;
+  background:#000;border:1px solid var(--hair);
+  max-height:calc(100vh - 2*clamp(12px,3vw,48px));overflow:auto;
+}
+.detail-img{background:#050505;background-size:cover;background-position:center;border-inline-end:1px solid var(--hair);display:flex;align-items:center;justify-content:center}
+.detail-img img{width:100%;height:100%;max-height:78vh;object-fit:contain}
+.detail-body{padding:clamp(20px,3vw,42px);display:flex;flex-direction:column;gap:10px}
+.close-btn{
+  font-family:var(--mono);font-size:22px;line-height:1;color:var(--dim);
+  cursor:pointer;transition:color var(--transition);
+}
+.close-btn:hover{color:var(--gold)}
+.detail-close{position:absolute;top:12px;inset-inline-end:16px;z-index:3}
+.detail-cat{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0}
+.detail-title{font-family:var(--display);font-weight:400;font-size:clamp(26px,3.4vw,46px);line-height:1.05;margin:0;text-transform:uppercase}
+html[lang="ar"] .detail-title{font-family:'Cairo',sans-serif;font-weight:900;font-size:clamp(22px,3vw,38px);line-height:1.2}
+.detail-latin{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim2);margin:0}
+.detail-price{font-family:var(--mono);font-size:15px;letter-spacing:.08em;color:var(--gold);margin:6px 0}
+.detail-size-row{border-top:1px solid var(--hair2);padding-top:14px;margin-top:6px}
+.detail-qty{display:flex;align-items:center;gap:0;border:1px solid var(--hair);width:fit-content}
+.qty-btn{width:38px;height:38px;font-family:var(--mono);color:var(--dim);transition:color var(--transition)}
+.qty-btn:hover{color:var(--gold)}
+.detail-qty span{min-width:38px;text-align:center;font-family:var(--mono);font-size:13px}
+.detail-desc{color:var(--dim);font-size:14px;line-height:1.9;margin:6px 0 0}
+.detail-notes{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim2);margin:0}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:18px;border-top:1px solid var(--hair2)}
+.detail-actions .btn-gold{flex:1 1 160px}
+.detail-actions .action-btn{flex:0 1 auto}
+
+/* ================= CART PANEL ================= */
+.modal{
+  position:fixed;inset-block:0;inset-inline-end:0;z-index:1010;
+  width:min(440px,100%);background:#000;border-inline-start:1px solid var(--hair);
+  transform:translateX(102%);transition:transform var(--transition);
+  display:flex;flex-direction:column;
+}
+html[dir="rtl"] .modal{transform:translateX(-102%)}
+.modal.open,html[dir="rtl"] .modal.open{transform:translateX(0)}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 22px;border-bottom:1px solid var(--hair);flex:0 0 auto;
+}
+.modal-header h3{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:#fff;margin:0;font-weight:500;
+}
+.cart-items{flex:1 1 auto;overflow-y:auto;padding:0 22px}
+.cart-item{
+  display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;
+  padding:18px 0;border-bottom:1px solid var(--hair2);
+}
+.cart-item img{width:64px;height:78px;object-fit:cover;background:#0a0a0a}
+.cart-item .item-info h4{font-size:14px;font-weight:700;line-height:1.4;margin:0 0 4px}
+.cart-size{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);margin:0 0 6px}
+.qty-stepper{display:flex;align-items:center;border:1px solid var(--hair);width:fit-content;margin:10px 0 6px}
+.qty-stepper .qty-btn{width:26px;height:26px;font-family:var(--mono);font-size:13px;color:var(--dim);line-height:1}
+.qty-stepper .qty-btn:hover{color:var(--gold)}
+.qty-stepper span{min-width:26px;text-align:center;font-family:var(--mono);font-size:11px}
+.item-remove{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#b3261e;cursor:pointer;transition:color var(--transition)}
+.item-remove:hover{color:#ff5252}
+.cart-empty{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim2);text-align:center;padding:56px 0}
+.cart-footer{border-top:1px solid var(--hair);padding:18px 22px 24px;flex:0 0 auto;background:#000}
+.price-row{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:6px 0}
+.price-row.total{border-top:1px solid var(--hair2);margin-top:8px;padding-top:12px;color:#fff;font-size:13px}
+.price-row.total span:last-child{color:var(--gold)}
+.cart-footer .btn-gold{width:100%;margin-top:14px;padding:15px 18px}
+.cart-footer .action-btn{width:100%;margin-top:8px;text-align:center}
+
+/* ================= AUTH MODAL ================= */
+.auth-modal{
+  position:fixed;inset:0;z-index:1020;background:rgba(0,0,0,.92);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.auth-modal.open{display:flex}
+.auth-container{
+  width:min(440px,100%);background:#000;border:1px solid var(--hair);
+  padding:clamp(22px,4vw,36px);
+}
+.auth-container h2{
+  font-family:var(--mono)!important;font-size:11px!important;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold)!important;font-weight:500;
+  margin:0 0 24px!important;
+}
+.auth-container input{
+  width:100%;background:transparent;border:0;border-bottom:1px solid var(--hair);
+  color:#fff;padding:13px 2px;margin-bottom:16px;
+  font-family:var(--body);font-size:14px;outline:none;
+}
+.auth-container input::placeholder{color:var(--dim2);font-size:13px}
+.auth-container input:focus{border-bottom-color:var(--gold)}
+.auth-container .btn-gold{width:100%;margin-top:8px}
+
+/* ================= TOAST / WHATSAPP ================= */
+#toast{
+  position:fixed;inset-inline:0;bottom:28px;z-index:1100;
+  margin:0 auto;width:fit-content;max-width:calc(100% - 32px);
+  background:#000;border:1px solid var(--gold);color:var(--gold);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  padding:13px 20px;opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .3s,transform .3s;
+}
+#toast.show{opacity:1;transform:translateY(0)}
+.wa-float{
+  position:fixed;bottom:22px;inset-inline-start:22px;z-index:880;
+  display:flex;align-items:center;gap:9px;
+  background:#000;border:1px solid var(--hair);color:#fff;
+  padding:10px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  transition:border-color var(--transition),color var(--transition);
+}
+.wa-float:hover{border-color:var(--gold);color:var(--gold)}
+.wa-float svg{width:16px;height:16px;fill:currentColor}
+html[dir="rtl"] .wa-float{inset-inline-start:auto;inset-inline-end:22px}
+html[dir="rtl"] .modal{inset-inline-end:0;inset-inline-start:auto}
+
+/* ================= REVEAL ================= */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:992px){
+  #mainHeader{height:60px;gap:10px}
+  #homePage,#productsPage,#aboutPage{padding-top:60px}
+  .nav-menu{display:none}
+  .menu-toggle{display:flex}
+  .hero-grid{grid-template-columns:1fr;align-items:start}
+  .hero-text{order:2}
+  .hero-visual{order:1}
+  .hero-visual img{max-height:46vh}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid > .card:nth-child(3n){border-inline-end:1px solid var(--hair2)}
+  .grid > .card:nth-child(2n){border-inline-end:0}
+  .grid.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-content{grid-template-columns:1fr;gap:26px}
+  .detail-card{grid-template-columns:1fr}
+  .detail-img{border-inline-end:0;border-bottom:1px solid var(--hair)}
+  .detail-img img{max-height:42vh}
+  .hero-meta span:nth-child(2){display:none}
+}
+@media (max-width:560px){
+  .hero-title{font-size:clamp(40px,11.5vw,58px)}
+  html[lang="ar"] .hero-title{font-size:clamp(38px,11vw,56px);line-height:1.1}
+  .section-title{font-size:clamp(26px,8vw,40px)}
+  html[lang="ar"] .section-title{font-size:clamp(24px,7.5vw,38px)}
+  .card{padding:12px 10px}
+  .card-title{font-size:13px;margin-top:12px}
+  .card-latin{font-size:9px}
+  .card-price{font-size:11px;margin-bottom:10px}
+  .size-pill{font-size:9px;padding:4px 7px}
+  .size-hint{display:none}
+  .card .btn-gold{font-size:9px;padding:10px 8px;letter-spacing:.1em}
+  .wa-float span{display:none}
+  .wa-float{padding:11px;border-radius:0}
+  .modal{width:100%}
+}
+
+/* مسافة قسم المنتجات بعد الهيرو */
+#productsSection{padding-top:clamp(40px,6vw,96px);padding-bottom:clamp(30px,5vw,70px)}
+#productsPage .section-container,#aboutPage .section-container{padding-top:clamp(34px,4vw,64px);padding-bottom:clamp(30px,4vw,60px)}
+
+/* ===== MotionSites system: كانفس ثابت + مشهد واحد كبير + أكسنت واحد ===== */
+.ms{position:relative;--ms-ink:#14110c;--ms-cream:#f4ece0;--ms-gold:#c9a227}
+.ms-stage{
+  position:sticky;top:0;height:100svh;overflow:hidden;
+  display:grid;place-items:center;background:var(--ms-cream);color:var(--ms-ink);
+}
+.ms-bg{position:absolute;inset:0;background:
+  radial-gradient(70% 60% at 50% 38%, #fbf5ea 0%, #f2e9db 58%, #e9dcc7 100%)}
+.ms-blob{
+  position:absolute;left:50%;top:44%;width:min(62vw,720px);aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 40% 35%, rgba(201,162,39,.34), rgba(201,162,39,.10) 58%, transparent 70%);
+  filter:blur(2px);
+}
+.ms-word{
+  position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+  font-family:'Playfair Display',Georgia,serif;font-weight:900;font-style:italic;
+  font-size:clamp(120px,30vw,440px);line-height:.8;letter-spacing:-.03em;
+  color:transparent;-webkit-text-stroke:2px rgba(20,17,12,.10);white-space:nowrap;
+  pointer-events:none;
+}
+.ms-bottle{
+  position:relative;z-index:2;width:min(38vw,360px);will-change:transform;
+  filter:drop-shadow(0 40px 60px rgba(60,40,0,.28));
+}
+.ms-bottle img{width:100%;height:auto;display:block}
+.ms-copy{
+  position:absolute;z-index:3;opacity:0;pointer-events:none;
+  transition:opacity .3s ease,transform .3s ease;will-change:opacity,transform;
+}
+.ms-copy.is-on{opacity:1;pointer-events:auto}
+.ms-copy--hero{inset-inline-start:var(--pad);bottom:clamp(90px,16vh,180px);max-width:min(46vw,620px)}
+.ms-copy--two{inset-inline-start:var(--pad);top:50%;transform:translateY(-50%);max-width:min(40vw,520px)}
+.ms-copy--three{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  gap:22px;padding-bottom:clamp(80px,14vh,150px);text-align:center}
+.ms-kicker{margin:0 0 14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.24em;color:rgba(20,17,12,.55)}
+.ms-line{
+  margin:0;font-family:'Cairo',sans-serif;font-weight:900;letter-spacing:-.015em;
+  font-size:clamp(30px,5.6vw,80px);line-height:1.12;color:var(--ms-ink);
+}
+.ms-copy--three .ms-line{font-size:clamp(32px,6.4vw,92px)}
+.ms-line em{font-style:normal;color:var(--ms-gold)}
+.ms-card{
+  display:inline-flex;align-items:baseline;gap:16px;margin-top:22px;padding:14px 20px;
+  border:1px solid rgba(20,17,12,.14);border-radius:999px;background:rgba(255,253,248,.72);
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;color:rgba(20,17,12,.6);
+}
+.ms-card-price{font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;letter-spacing:0;color:var(--ms-ink)}
+.ms-card-price b{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:10px;letter-spacing:.14em;color:rgba(20,17,12,.5)}
+.ms-cta{
+  display:inline-flex;align-items:center;justify-content:center;min-width:min(70vw,300px);
+  padding:18px 30px;border-radius:999px;background:var(--ms-ink);color:#fdf8ee;
+  font-family:'Cairo',sans-serif;font-weight:700;font-size:16px;text-decoration:none;
+  transition:transform .25s ease,background .25s ease;
+}
+.ms-cta:hover{transform:translateY(-2px);background:#000}
+.ms-foot{
+  position:absolute;inset-inline:var(--pad);bottom:22px;z-index:3;display:flex;justify-content:space-between;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:rgba(20,17,12,.42)
+}
+.ms-track i{display:block;height:100svh}
+
+/* الهيدر فوق الكانفس الكريمي */
+html.ms-light body{background:#f4ece0}
+html.ms-light #homePage{padding-top:0}
+html.ms-light #mainHeader{background:transparent;border-bottom-color:rgba(20,17,12,.10)}
+html.ms-light #mainHeader .logo-text,
+html.ms-light #mainHeader .nav-menu a,
+html.ms-light #mainHeader .action-btn,
+html.ms-light #mainHeader .cart-trigger{color:var(--ms-ink,#14110c)}
+html.ms-light #mainHeader .action-btn{border-color:rgba(20,17,12,.22)}
+html.ms-light #mainHeader .nav-menu a.active{border-bottom-color:#c9a227}
+html.ms-light #mainHeader .cart-count{background:#c9a227;color:#fff}
+
+@media (max-width:992px){
+  .ms-bottle{width:min(52vw,210px);margin-top:-9vh}
+  .ms-copy--hero{inset-inline:var(--pad);bottom:clamp(84px,14vh,140px);max-width:none;text-align:center}
+  .ms-copy--two{inset-inline:var(--pad);top:auto;bottom:clamp(52px,8vh,90px);transform:none;max-width:none;text-align:center}
+  .ms-line{font-size:clamp(24px,7.6vw,36px)}
+  .ms-copy--three .ms-line{font-size:clamp(28px,9vw,44px)}
+  .ms-word{font-size:clamp(90px,38vw,180px)}
+  .ms-foot{font-size:8px;gap:8px}
+  .ms-card{margin-top:12px;padding:10px 14px;gap:10px}
+  .ms-card-price{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ms-copy{transition:none}
+}
+
+/* ===== v5: مايكرو-إنتراكشنز (كلها transform/opacity + CSS) ===== */
+
+/* ١) ضغط مطوّل على "أضف للسلة": الزرار بيتملأ دهبي مع تقدّم الضغط */
+.btn-gold[onclick*="addFromCard"]{position:relative;overflow:hidden;isolation:isolate}
+.btn-gold[onclick*="addFromCard"]::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:var(--gold,#c9a227);
+  transform:scaleX(var(--hold,0));transform-origin:right 50%;
+  opacity:0;transition:opacity .2s ease;
+}
+.btn-gold.is-holding::before{opacity:.55}
+.btn-gold.is-holding{color:#fff;border-color:var(--gold,#c9a227)}
+.btn-gold.is-done::before{opacity:.85;transform:scaleX(1)}
+.btn-gold.is-holding{animation:holdPulse .9s ease-in-out infinite}
+@keyframes holdPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,0)}50%{box-shadow:0 0 0 4px rgba(201,162,39,.18)}}
+
+/* ٢) السلة: العناصر بتتكدّس بحركة ناعمة */
+#cartItems > *{transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .32s ease}
+#cartItems > .stack-in{opacity:0;transform:translate3d(0,-14px,0) scale(.97)}
+#cartItems > .stack-in.is-in{opacity:1;transform:none}
+
+/* ٣) تحميل صور المنتجات: شيمر بدل فراغ */
+.card-img-clip{position:relative}
+.card-img-clip::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,.04) 20%,rgba(255,255,255,.10) 45%,rgba(255,255,255,.04) 70%);
+  background-size:220% 100%;animation:skelShimmer 1.35s linear infinite;
+  transition:opacity .4s ease;
+}
+.card-img-clip.is-loaded::after{opacity:0;animation:none}
+@keyframes skelShimmer{0%{background-position:120% 0}100%{background-position:-40% 0}}
+
+/* ٤) فيدباك لايف في فورم البيانات */
+.auth-container input{transition:border-color .2s ease,box-shadow .2s ease}
+.auth-container input.ok{border-color:rgba(60,200,120,.65);box-shadow:0 0 0 2px rgba(60,200,120,.14)}
+.auth-container input.bad{border-color:rgba(235,90,90,.6);box-shadow:0 0 0 2px rgba(235,90,90,.12)}
+
+@media (prefers-reduced-motion:reduce){
+  .btn-gold.is-holding{animation:none}
+  .card-img-clip::after{animation:none}
+  #cartItems > *{transition:none}
+}
+
+    </style>
+</head>
+<body>
+    <script>
+      /* الريفريش يبدأ من أول الصفحة (قبل أي سكرول) مش من مكان السكرول القديم */
+      if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+      (function(){
+        function toTop(){ if(!location.hash){ window.scrollTo({top:0, left:0, behavior:'instant'}); } }
+        toTop();
+        window.addEventListener('load', toTop);
+        window.addEventListener('pageshow', function(e){ if(e.persisted) toTop(); });
+      })();
+    </script>
+
+    <header id="mainHeader">
+        <div class="logo-area" onclick="showPage('home')">
+            <span class="logo-text">DARK</span>
+        </div>
+
+        <div class="menu-toggle" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+        </div>
+
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#home" onclick="showPage('home')" class="active" data-i18n="home">الرئيسية</a></li>
+            <li><a href="#products" onclick="showPage('products')" data-i18n="products">جميع العطور</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61572853483202&locale=ar_AR" target="_blank" data-i18n="facebookPage">صفحة الفيسبوك</a></li>
+            <li><a href="#about" onclick="showPage('about')" data-i18n="about">من نحن</a></li>
+        </ul>
+
+        <div class="header-actions">
+            <button class="action-btn" id="loginBtn" onclick="handleUserButton(); closeMenuIfMobile()" data-i18n="login">دخول</button>
+            <button class="action-btn lang-btn" id="langToggle" onclick="toggleLanguage()">EN</button>
+            <div class="cart-trigger" onclick="toggleCart()" title="سلة الطلبات" data-i18n-title="cartTooltip" role="button" aria-label="سلة الطلبات" data-i18n-aria="cartTooltip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-brand">DARK — MENU</div>
+        <a href="#home" onclick="showPage('home'); toggleMobileMenu()" class="active" data-i18n="home">الرئيسية</a>
+        <a href="#products" onclick="showPage('products'); toggleMobileMenu()" data-i18n="products">جميع العطور</a>
+        <a href="#about" onclick="showPage('about'); toggleMobileMenu()" data-i18n="aboutLink">عن الموقع وسياسة الاسترجاع</a>
+        <a href="https://www.facebook.com/profile.php?id=61572853483202&locale=ar_AR" target="_blank" data-i18n="facebookPage">صفحة الفيسبوك</a>
+        <button class="action-btn" onclick="toggleLanguage(); toggleMobileMenu();" id="mobileLangToggle">English</button>
+    </div>
+
+    <div id="homePage" class="page-view">
+        <section class="ms" id="ms">
+            <div class="ms-stage">
+                <div class="ms-bg" aria-hidden="true"><span class="ms-blob"></span></div>
+                <div class="ms-word" aria-hidden="true">DARK</div>
+                <div class="ms-bottle"><img src="https://fetoohwahib.github.io/dark-perfume/images/6-hero-v2.webp" alt="زجاجة دارك" decoding="async"></div>
+
+                <div class="ms-copy ms-copy--hero">
+                    <p class="ms-kicker">CAIRO · EGYPT · EST. 2024</p>
+                    <h1 class="ms-line">عطر <em>واحد</em> يكفي</h1>
+                </div>
+
+                <div class="ms-copy ms-copy--two">
+                    <p class="ms-kicker">30 / 50 / 100 ML</p>
+                    <h2 class="ms-line">ثلاثة <em>أحجام</em>، سعر لكل حجم</h2>
+                    <div class="ms-card">
+                        <span class="ms-card-name">بلو دي شانيل</span>
+                        <span class="ms-card-price">1200 <b>ج.م</b></span>
+                        <span class="ms-card-size">100 مل</span>
+                    </div>
+                </div>
+
+                <div class="ms-copy ms-copy--three">
+                    <h2 class="ms-line">و<em>الدفع</em> عند الاستلام</h2>
+                    <a class="ms-cta" href="https://wa.me/201029521561" target="_blank" rel="noopener">اطلب على واتساب</a>
+                </div>
+
+                <div class="ms-foot" aria-hidden="true">
+                    <span>AUTHENTIC</span><span>CASH ON DELIVERY</span><span>27 GOVERNORATES</span>
+                </div>
+            </div>
+            <div class="ms-track" aria-hidden="true"><i></i><i></i><i></i></div>
+        </section>
+    </div>
+
+
+    <div id="productsPage" class="page-view" style="display: none;">
+        <div class="section-container">
+            <div class="p-head">
+                <span class="p-num">P.02</span>
+                <span>ALL PERFUMES</span>
+                <span>DARK COLLECTION</span>
+            </div>
+            <h2 class="section-title" data-i18n="allProductsTitle">جميع عطور Dark الفاخرة</h2>
+            <p class="section-subtitle" data-i18n="allProductsSub">اكتشف تشكيلتنا الكاملة المصممة خصيصاً لك</p>
+
+            <div class="shop-tools">
+                <input id="shopSearch" class="shop-search" type="search" autocomplete="off"
+                       placeholder="ابحث عن عطر…" oninput="renderShop()" aria-label="بحث">
+                <div class="shop-filters" id="shopFilters"></div>
+            </div>
+
+            <p class="shop-count" id="shopCount"></p>
+            <div class="grid" id="fullProductGrid"></div>
+            <p class="shop-empty" id="shopEmpty" style="display:none;">لا يوجد عطر مطابق لبحثك</p>
+        </div>
+    </div>
+
+    <div id="aboutPage" class="page-view" style="display: none;">
+        <div class="section-container">
+            <div class="p-head">
+                <span class="p-num">P.03</span>
+                <span>ABOUT</span>
+                <span>DARK PERFUME</span>
+            </div>
+            <h2 class="section-title" data-i18n="aboutPageTitle">عن دارك</h2>
+            <p class="section-subtitle" data-i18n="aboutPageSub">مين إحنا وإيه اللي بنضمنه لك</p>
+
+            <div class="about-card reveal">
+                <h3 data-i18n="aboutStoreTitle">عن المتجر</h3>
+                <p data-i18n="aboutStoreP1">«دارك» متجر عطور مصري بيقدّم تشكيلة مختارة من أشهر العطور العالمية، بأحجام ٣٠ و٥٠ و١٠٠ مل وبأسعار مناسبة. بنشحن لكل محافظات مصر، والدفع عند الاستلام.</p>
+                <p data-i18n="aboutStoreP2">كل عطر بنعرضه بصورته ووصفه ونوتاته العطرية، وبتقدر تختار الحجم اللي يناسبك وتضيفه للسلة، وبنأكد الطلب معاك على واتساب.</p>
+            </div>
+
+            <div class="about-card reveal">
+                <h3 data-i18n="aboutReturnsTitle">سياسة الاسترجاع والاستبدال</h3>
+                <p data-i18n="aboutReturns1">يحق لك طلب استرجاع أو استبدال خلال <strong>٣ أيام</strong> من استلام الطلب.</p>
+                <p data-i18n="aboutReturns2">المنتج لازم يكون مقفول ومغلف بالغلاف الأصلي وغير مستخدم.</p>
+                <p data-i18n="aboutReturns3">العطور المفتوحة أو المستخدمة لا يمكن استرجاعها لأسباب صحية.</p>
+                <p data-i18n="aboutReturns4">لو وصلك عطر غير اللي طلبته أو وصل تالف، بنستبدله على حسابنا بالكامل.</p>
+                <p data-i18n="aboutReturns5">في حالة تغيير الرأي، تكلفة شحن الإرجاع على العميل.</p>
+                <p data-i18n="aboutReturns6">كلّمنا على واتساب خلال ٢٤ ساعة من الاستلام ومعاك رقم الطلب وصورة للمنتج.</p>
+            </div>
+
+            <div class="about-card reveal">
+                <h3 data-i18n="aboutShippingTitle">الشحن والتوصيل</h3>
+                <p data-i18n="aboutShipping1">التوصيل من ٣ لـ ٤ أيام عمل.</p>
+                <p data-i18n="aboutShipping2">رسوم التوصيل ٥٠ ج.م على كل الطلبات.</p>
+                <p data-i18n="aboutShipping3">الدفع عند الاستلام.</p>
+            </div>
+
+            <div class="about-card reveal">
+                <h3 data-i18n="aboutContactTitle">تواصل معنا</h3>
+                <p><span data-i18n="aboutContactPhone">واتساب / هاتف:</span> <a class="num" dir="ltr" href="https://wa.me/201029521561">01029521561</a></p>
+                <p><span data-i18n="aboutAddressLabel">العنوان:</span> <span data-i18n="aboutAddress">مصر - كفر الشيخ - بلطيم</span></p>
+            </div>
+        </div>
+    </div>
+
+    <footer id="aboutFooter">
+        <div class="footer-content">
+            <div class="footer-col reveal">
+                <h3 data-i18n="footerBrand">Dark Perfume</h3>
+                <p data-i18n="footerAboutDesc">حيث يلتقي الغموض بالفخامة. نقدم لك أرقى العطور المستوحاة لتلائم كل لحظاتك المميزة.</p>
+            </div>
+            <div class="footer-col reveal">
+                <h3 data-i18n="quickLinks">روابط سريعة</h3>
+                <a href="#home" onclick="showPage('home')" data-i18n="home">الرئيسية</a>
+                <a href="#products" onclick="showPage('products')" data-i18n="products">جميع العطور</a>
+                <a href="https://www.facebook.com/profile.php?id=61572853483202&locale=ar_AR" target="_blank" data-i18n="facebookPage">صفحة الفيسبوك</a>
+                <a href="#about" onclick="showPage('about')" data-i18n="aboutLink">عن الموقع وسياسة الاسترجاع</a>
+            </div>
+            <div class="footer-col reveal">
+                <h3 data-i18n="contactUs">اتصل بنا</h3>
+                <p class="contact-line"><span data-i18n="phoneText">الهاتف / واتساب:</span> <a class="num" dir="ltr" href="https://wa.me/201029521561">01029521561</a></p>
+                <p data-i18n="locationLabel">مصر - كفر الشيخ - بلطيم</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="copyright">© 2026 Dark Perfume. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <div class="detail-overlay" id="detailOverlay" onclick="if(event.target===this) closeProduct()">
+        <div class="detail-card" role="dialog" aria-modal="true">
+            <span class="close-btn detail-close" onclick="closeProduct()">×</span>
+            <div class="detail-img"><img id="detailImg" src="" alt=""></div>
+            <div class="detail-body">
+                <p class="detail-cat" id="detailCat"></p>
+                <h3 class="detail-title" id="detailTitle"></h3>
+                <span class="badge-out detail-badge" id="detailOut" style="display:none; position:static;"></span>
+                <p class="detail-latin" id="detailLatin"></p>
+                <p class="detail-price" id="detailPrice"></p>
+                <div class="size-row detail-size-row" id="detailSizes"></div>
+                <div class="qty-stepper detail-qty">
+                    <button class="qty-btn" onclick="detailQty(-1)">−</button>
+                    <span id="detailQty">1</span>
+                    <button class="qty-btn" onclick="detailQty(1)">+</button>
+                </div>
+                <p class="detail-desc" id="detailDesc"></p>
+                <p class="detail-notes" id="detailNotes"></p>
+                <div class="detail-actions">
+                    <button class="btn-gold" id="detailAdd" onclick="addToCartById(currentProduct, chosenSize[currentProduct], detailQtyVal); if(chosenSize[currentProduct]) closeProduct();"></button>
+                    <button class="action-btn" id="detailWa" onclick="orderSingle()"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="cartModal">
+        <div class="modal-header">
+            <h3 data-i18n="cartTitle">سلة المشتريات</h3>
+            <span class="close-btn" onclick="toggleCart()">×</span>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer" id="cartFooter"></div>
+    </div>
+
+    <div class="auth-modal" id="authModal">
+        <div class="auth-container">
+            <h2 data-i18n="authTitle">تسجيل بيانات العميل</h2>
+            <input type="text" id="userName" placeholder="الاسم بالكامل" data-i18n-ph="authNamePh" autocomplete="name">
+            <input type="tel" id="userPhone" placeholder="رقم الهاتف" inputmode="numeric" pattern="[0-9+\-\s]*" data-i18n-ph="authPhonePh" autocomplete="tel">
+            <input type="email" id="registerEmail" name="email" placeholder="البريد الإلكتروني (اختياري)" data-i18n-ph="authEmailPh" autocomplete="email">
+            <input type="text" id="userAddress" placeholder="عنوان التوصيل بالتفصيل" data-i18n-ph="authAddressPh" autocomplete="street-address">
+            <button class="btn-gold" onclick="login()" data-i18n="saveAuth">حفظ ومتابعة</button>
+            <p style="text-align:center; margin-top:15px; cursor:pointer; font-size:0.8rem; font-family:var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted);" onclick="toggleAuth()" data-i18n="close">إغلاق</p>
+        </div>
+    </div>
+
+    <div id="toast" data-i18n="toastMsg">تم إضافة العطر إلى سلة المشتريات بنجاح!</div>
+
+
+    <a class="wa-float" href="https://wa.me/201029521561" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب" data-i18n-aria="waAria">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.7 4.5 1.9 6.3L4 29l7.9-1.9c1.7 1 3.7 1.5 5.7 1.5h.4c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8h-.3c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.1 1 1.1-4-.3-.4C5.9 18.3 5.3 16.7 5.3 15 5.3 9.1 10.1 4.3 16 4.3S26.7 9.1 26.7 15 21.9 24.8 16 24.8zm6.2-7.3c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1 2.9 1.2 3.1c.2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.9-.8 2.1-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+            <span data-i18n="waLabel">واتساب</span>
+    </a>
+
+
+    <script src="auth-state.js?v=20261225bd"></script>
+    <script src="perfumes-data.js?v=20261225bd"></script>
+
+    <script>
+        const perfumeStage = document.getElementById('perfumeStage');
+        const card3D = document.getElementById('perfumeCard3D');
+
+        let targetX = 0;
+        let targetY = 0;
+        let currentX = 0;
+        let currentY = 0;
+        let isHovering = false;
+
+        function updatePerfume() {
+            const scrollY = window.scrollY;
+
+            if(!isHovering) {
+                targetX = 0;
+                targetY = 0;
+            }
+
+            currentX += (targetX - currentX) * 0.12;
+            currentY += (targetY - currentY) * 0.12;
+
+            /* المشهد ساكن: مفيش أي حركة مربوطة بالسكرول */
+            if (card3D) card3D.style.transform = `rotateX(${currentY}deg) rotateY(${currentX}deg)`;
+        }
+
+        function scrollToProducts() {
+            document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeMenuIfMobile() {
+            if (window.innerWidth <= 992) {
+                var m = document.getElementById('mobileMenu');
+                if (m && m.classList.contains('open')) { toggleMobileMenu(); }
+            }
+        }
+
+        /* الموبايل: زرار الدخول ينتقل جوه القائمة. الديسكتوب: يرجع الهيدر */
+        function placeLoginBtn() {
+            var btn = document.getElementById('loginBtn');
+            var menu = document.getElementById('mobileMenu');
+            var actions = document.querySelector('#mainHeader .header-actions');
+            var langBtn = document.getElementById('langToggle');
+            if (!btn || !menu || !actions) return;
+            if (window.innerWidth <= 992) {
+                if (btn.parentElement !== menu) {
+                    var mLang = document.getElementById('mobileLangToggle');
+                    menu.insertBefore(btn, mLang || null);
+                }
+            } else if (btn.parentElement !== actions) {
+                actions.insertBefore(btn, langBtn || null);
+            }
+        }
+        placeLoginBtn();
+        window.addEventListener('resize', placeLoginBtn);
+        window.addEventListener('load', placeLoginBtn);
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('open');
+            document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+        }
+
+        if(card3D) {
+            card3D.addEventListener('mousemove', (e) => {
+                isHovering = true;
+                const rect = card3D.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                targetY = -(y - centerY) / 5;
+                targetX = (x - centerX) / 5;
+            });
+
+            card3D.style.transformOrigin = 'center center';
+
+            card3D.addEventListener('mouseleave', () => {
+                isHovering = false;
+                targetX = 0;
+                targetY = 0;
+            });
+        }
+
+        if (card3D) { updatePerfume(); }
+
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        const langData = {
+            ar: {
+                home: "الرئيسية",
+                products: "جميع العطور",
+                about: "من نحن",
+                facebookPage: "صفحة الفيسبوك",
+                login: "دخول",
+                heroTitle: "عطر <span>اللحظات</span> الفاخرة",
+                heroDesc: "تشكيلة مختارة بعناية لأصحاب الذوق الرفيع، تعكس هويتك وتترك أثراً لا يُنسى.",
+                exploreBtn: "تصفح المجموعة ←",
+                addBtn: "إضافة للسلة",
+                featuredTitle: "العطور الأكثر طلباً",
+                featuredSub: "اختر عطرك المفضل الآن",
+                viewAll: "تصفح جميع العطور ←",
+                allProductsTitle: "جميع عطور Dark الفاخرة",
+                allProductsSub: "اكتشف تشكيلتنا الكاملة المصممة خصيصاً لك",
+                cartTitle: "سلة المشتريات",
+                authTitle: "تسجيل بيانات العميل",
+                saveAuth: "حفظ ومتابعة",
+                close: "إغلاق",
+                toastMsg: "تم إضافة العطر إلى سلة المشتريات بنجاح!",
+                subtotal: "المجموع الفرعي:",
+                shipping: "رسوم التوصيل:",
+                total: "الإجمالي النهائي:",
+                checkoutBtn: "إتمام الطلب عبر واتساب",
+                emptyCart: "السلة فارغة حالياً",
+                orderNow: "اطلب على واتساب",
+                searchPlaceholder: "ابحث عن عطر…",
+                noResults: "لا يوجد عطر مطابق لبحثك",
+                notesLabel: "النوتات:",
+                countOne: "عطر",
+                detailsBtn: "تفاصيل العطر",
+                sizeHint: "الحجم (مل)",
+                chooseSize: "اختر الحجم الأول: 30 / 50 / 100 مل",
+                qtyWord: "الكمية",
+                notAvailable: "غير متوفر حالياً",
+                perfumeOut: "العطر ده غير متوفر حالياً",
+                sizeOut: "الحجم ده غير متوفر حالياً — اختر حجم تاني",
+                footerBrand: "Dark Perfume",
+                footerAboutDesc: "حيث يلتقي الغموض بالفخامة. نقدم لك أرقى العطور المستوحاة لتلائم كل لحظاتك المميزة.",
+                quickLinks: "روابط سريعة",
+                contactUs: "اتصل بنا",
+                phoneLabel: "الهاتف / واتساب: 01029521561",
+                phoneText: "الهاتف / واتساب:",
+                locationLabel: "مصر - كفر الشيخ - بلطيم",
+                copyright: "© 2026 Dark Perfume. جميع الحقوق محفوظة.",
+                aboutLink: "عن الموقع وسياسة الاسترجاع",
+                cartTooltip: "سلة الطلبات",
+                waAria: "تواصل معنا على واتساب",
+                waLabel: "واتساب",
+                authNamePh: "الاسم بالكامل",
+                authPhonePh: "رقم الهاتف",
+                authEmailPh: "البريد الإلكتروني (اختياري)",
+                authAddressPh: "عنوان التوصيل بالتفصيل",
+                countSingle: "عطر",
+                countPlural: "عطر",
+                aboutPageTitle: "عن دارك",
+                aboutPageSub: "مين إحنا وإيه اللي بنضمنه لك",
+                aboutStoreTitle: "عن المتجر",
+                aboutStoreP1: "«دارك» متجر عطور مصري بيقدّم تشكيلة مختارة من أشهر العطور العالمية، بأحجام ٣٠ و٥٠ و١٠٠ مل وبأسعار مناسبة. بنشحن لكل محافظات مصر، والدفع عند الاستلام.",
+                aboutStoreP2: "كل عطر بنعرضه بصورته ووصفه ونوتاته العطرية، وبتقدر تختار الحجم اللي يناسبك وتضيفه للسلة، وبنأكد الطلب معاك على واتساب.",
+                aboutReturnsTitle: "سياسة الاسترجاع والاستبدال",
+                aboutReturns1: "يحق لك طلب استرجاع أو استبدال خلال <strong>٣ أيام</strong> من استلام الطلب.",
+                aboutReturns2: "المنتج لازم يكون مقفول ومغلف بالغلاف الأصلي وغير مستخدم.",
+                aboutReturns3: "العطور المفتوحة أو المستخدمة لا يمكن استرجاعها لأسباب صحية.",
+                aboutReturns4: "لو وصلك عطر غير اللي طلبته أو وصل تالف، بنستبدله على حسابنا بالكامل.",
+                aboutReturns5: "في حالة تغيير الرأي، تكلفة شحن الإرجاع على العميل.",
+                aboutReturns6: "كلّمنا على واتساب خلال ٢٤ ساعة من الاستلام ومعاك رقم الطلب وصورة للمنتج.",
+                aboutShippingTitle: "الشحن والتوصيل",
+                aboutShipping1: "التوصيل من ٣ لـ ٤ أيام عمل.",
+                aboutShipping2: "رسوم التوصيل ٥٠ ج.م على كل الطلبات.",
+                aboutShipping3: "الدفع عند الاستلام.",
+                aboutContactTitle: "تواصل معنا",
+                aboutContactPhone: "واتساب / هاتف:",
+                aboutContactFacebook: "فيسبوك:",
+                aboutFacebookLink: "صفحة دارك",
+                aboutAddressLabel: "العنوان:",
+                aboutAddress: "مصر - كفر الشيخ - بلطيم",
+                titleHome: "دارك | عطور فاخرة أصلية في مصر — أسعار مناسبة ودفع عند الاستلام",
+                titleProducts: "جميع العطور | دارك",
+                titleAbout: "عن دارك وسياسة الاسترجاع | دارك"
+            },
+            en: {
+                home: "Home",
+                products: "All Perfumes",
+                about: "About Us",
+                facebookPage: "Facebook Page",
+                login: "Sign In",
+                heroTitle: "The Scent of <span>Luxury Moments</span>",
+                heroDesc: "A carefully curated collection for refined tastes that reflects your identity.",
+                exploreBtn: "Explore Collection →",
+                addBtn: "Add to Cart",
+                featuredTitle: "Best Sellers",
+                featuredSub: "Choose your favorite fragrance now",
+                viewAll: "Browse All Perfumes →",
+                allProductsTitle: "All Dark Perfumes",
+                allProductsSub: "Explore our complete collection crafted exclusively for you",
+                cartTitle: "Shopping Cart",
+                authTitle: "Customer Information",
+                saveAuth: "Save & Continue",
+                close: "Close",
+                toastMsg: "Perfume added to cart successfully!",
+                subtotal: "Subtotal:",
+                shipping: "Shipping Fee:",
+                total: "Grand Total:",
+                checkoutBtn: "Complete Order via WhatsApp",
+                emptyCart: "Your cart is currently empty",
+                orderNow: "Order on WhatsApp",
+                searchPlaceholder: "Search for a perfume…",
+                noResults: "No perfume matches your search",
+                notesLabel: "Notes:",
+                countOne: "perfumes",
+                detailsBtn: "View details",
+                sizeHint: "Size (ml)",
+                chooseSize: "Choose a size first: 30 / 50 / 100 ml",
+                qtyWord: "Quantity",
+                notAvailable: "Currently unavailable",
+                perfumeOut: "This perfume is currently unavailable",
+                sizeOut: "This size is currently unavailable - pick another one",
+                footerBrand: "Dark Perfume",
+                footerAboutDesc: "Where mystery meets luxury. We offer you the finest inspired fragrances to suit all your special moments.",
+                quickLinks: "Quick Links",
+                contactUs: "Contact Us",
+                phoneLabel: "Phone / WhatsApp: 01029521561",
+                phoneText: "Phone / WhatsApp:",
+                locationLabel: "Egypt - Kafr El Sheikh - Baltim",
+                copyright: "© 2026 Dark Perfume. All rights reserved.",
+                aboutLink: "About & Returns Policy",
+                cartTooltip: "Shopping cart",
+                waAria: "Chat with us on WhatsApp",
+                waLabel: "WhatsApp",
+                authNamePh: "Full name",
+                authPhonePh: "Phone number",
+                authEmailPh: "Email (optional)",
+                authAddressPh: "Full delivery address",
+                countSingle: "perfume",
+                countPlural: "perfumes",
+                aboutPageTitle: "About Dark",
+                aboutPageSub: "Who we are and what we guarantee",
+                aboutStoreTitle: "About the store",
+                aboutStoreP1: "Dark is an Egyptian perfume store offering a curated selection of world-famous fragrances in 30, 50 and 100 ml sizes at fair prices. We ship across Egypt with cash on delivery.",
+                aboutStoreP2: "Every perfume is shown with its photo, description and fragrance notes. Pick the size that suits you, add it to the cart, and we confirm the order with you on WhatsApp.",
+                aboutReturnsTitle: "Returns & exchange policy",
+                aboutReturns1: "You can request a return or exchange within <strong>3 days</strong> of receiving your order.",
+                aboutReturns2: "The product must be sealed in its original packaging and unused.",
+                aboutReturns3: "Opened or used perfumes cannot be returned for hygiene reasons.",
+                aboutReturns4: "If you receive the wrong or a damaged item, we replace it at our own cost.",
+                aboutReturns5: "If you change your mind, the return shipping cost is on the customer.",
+                aboutReturns6: "Message us on WhatsApp within 24 hours of delivery with your order number and a photo of the product.",
+                aboutShippingTitle: "Shipping & delivery",
+                aboutShipping1: "Delivery takes 3 to 4 working days.",
+                aboutShipping2: "Delivery fee is 50 EGP on all orders.",
+                aboutShipping3: "Cash on delivery.",
+                aboutContactTitle: "Contact us",
+                aboutContactPhone: "WhatsApp / phone:",
+                aboutContactFacebook: "Facebook:",
+                aboutFacebookLink: "Dark page",
+                aboutAddressLabel: "Address:",
+                aboutAddress: "Egypt - Kafr El Sheikh - Baltim",
+                titleHome: "Dark | Authentic luxury perfumes in Egypt",
+                titleProducts: "All perfumes | Dark",
+                titleAbout: "About Dark & returns policy | Dark"
+            }
+        };
+
+        let currentLang = 'ar';
+        try {
+            const savedLang = localStorage.getItem('dark_lang');
+            if (savedLang === 'en' || savedLang === 'ar') currentLang = savedLang;
+        } catch (e) {}
+        const SHIPPING_FEE = 50;
+
+        // كل بيانات العطور في ملف واحد: perfumes-data.js
+        const products = (window.PERFUMES || []).slice();
+        let shopCats = [];
+        let shopGenders = [];
+        let shopGrid2 = null;
+        try {
+            const savedGrid = localStorage.getItem('dark_shop_grid');
+            if (savedGrid === '2') shopGrid2 = true;
+            else if (savedGrid === '1') shopGrid2 = false;
+        } catch (e) { shopGrid2 = null; }
+        // الافتراضي: عرض ٢ في السطر على الموبايل
+        if (shopGrid2 === null) shopGrid2 = (window.innerWidth || 1024) <= 760;
+
+        function applyShopGrid() {
+            const g = document.getElementById('fullProductGrid');
+            if (g) g.classList.toggle('grid-2', shopGrid2);
+            const b = document.getElementById('gridToggle');
+            if (b) b.classList.toggle('active', shopGrid2);
+            const l = document.getElementById('gridToggleLabel');
+            if (l) l.textContent = shopGrid2
+                ? (currentLang === 'ar' ? 'عرض ١ في السطر' : '1 per row')
+                : (currentLang === 'ar' ? 'عرض ٢ في السطر' : '2 per row');
+        }
+
+        function toggleShopGrid() {
+            shopGrid2 = !shopGrid2;
+            try { localStorage.setItem('dark_shop_grid', shopGrid2 ? '2' : '1'); } catch (e) {}
+            applyShopGrid();
+        }
+        let currentProduct = null;
+        const chosenSize = {};
+        let detailQtyVal = 1;
+
+        let cart = (JSON.parse(localStorage.getItem('dark_cart')) || []).map(item => ({
+            id: item.id || null,
+            name: item.name,
+            size: item.size || 100,
+            price: item.price,
+            img: item.img,
+            qty: item.qty || 1
+        }));
+        let user = (window.AuthState && window.AuthState.getUser()) || null;
+
+        window.addEventListener('popstate', function () { showPage(pageFromHash(), true); });
+        window.addEventListener('hashchange', function () { showPage(pageFromHash(), true); });
+
+        /* ===== ظهور ناعم مع السكرول (خفيف على الأداء: transform + opacity بس) ===== */
+        const revealReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const revealObserver = (!revealReduce && 'IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                if (en.isIntersecting) { en.target.classList.add('in'); revealObserver.unobserve(en.target); }
+            });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 }) : null;
+
+        function revealInViewNow(el) {
+            const r = el.getBoundingClientRect();
+            return r.top < window.innerHeight * 0.92 && r.bottom > 0;
+        }
+
+        function setupReveals(root) {
+            if (!revealObserver) return;
+            (root || document).querySelectorAll('.reveal:not(.in)').forEach(function (el) {
+                if (revealInViewNow(el)) { el.classList.add('in'); return; }
+                revealObserver.observe(el);
+            });
+        }
+
+        function setupGridReveals(grid) {
+            if (!grid || !revealObserver) return;
+            grid.querySelectorAll('.card').forEach(function (c, i) {
+                if (revealInViewNow(c)) { c.classList.add('reveal', 'in'); return; }
+                c.classList.add('reveal');
+                c.style.animationDelay = (Math.min(i, 7) * 60) + 'ms';
+                revealObserver.observe(c);
+            });
+        }
+
+        function init() {
+            renderProducts();
+            updateCartUI();
+            if(user) {
+                setLoginBtnLabel(user.name);
+                loadServerCart();
+            }
+            applyLanguage();
+            applyShopGrid();
+            showPage(pageFromHash(), true);
+            setupReveals(document);
+        }
+
+        function renderProducts() {
+            const featuredGrid = document.getElementById('featuredGrid');
+            const featIds = window.PERFUME_FEATURED || [];
+            const featList = featIds.map(id => products.find(p => String(p.id) === String(id))).filter(Boolean);
+            const featured = featList.length ? featList : products.slice(0, 3);
+            featuredGrid.innerHTML = featured.map(p => productCardHTML(p)).join('');
+            featuredGrid.querySelectorAll('img').forEach(function (im) { im.loading = 'lazy'; im.decoding = 'async'; });
+            setupGridReveals(featuredGrid);
+            renderShop();
+        }
+
+        function productCardHTML(p) {
+            const title = currentLang === 'ar' ? p.name : (p.latin || p.name);
+            const latin = currentLang === 'ar' ? (p.latin || '') : p.name;
+            const cur = currentLang === 'ar' ? 'ج.م' : 'EGP';
+            const out = isOut(p);
+            const sel = out ? null : chosenSize[p.id];
+            const shown = sel ? priceFor(p, sel) : defaultPrice(p);
+            const sizes = [30, 50, 100].map(sz => {
+                const ok = !out && sizeAvailable(p, sz);
+                return `<button class="size-pill${String(sel) === String(sz) && ok ? ' active' : ''}${ok ? '' : ' disabled'}"${ok ? '' : ' disabled'} onclick="event.stopPropagation(); pickSize(${p.id}, ${sz})">${sz}</button>`;
+            }).join('');
+            return `
+                <article class="card${out ? ' is-out' : ''}">
+                    <div class="card-img-wrapper card-clickable" onclick="openProduct(${p.id})">
+                        ${out ? `<span class="badge-out">${langData[currentLang].notAvailable}</span>` : ''}
+                        <div class="card-img-clip"><img src="${p.img}" class="card-img" alt="${title}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://fetoohwahib.github.io/dark-perfume/images/p1.jpg'"></div>
+                    </div>
+                    <h3 class="card-title card-clickable" onclick="openProduct(${p.id})">${title}</h3>
+                    ${latin ? `<span class="card-latin">${latin}</span>` : ''}
+                    <p class="card-price" id="cardPrice-${p.id}">${shown} ${cur}${sel ? ' · ' + sel + (currentLang === 'ar' ? ' مل' : ' ml') : ''}</p>
+                    <div class="size-row" onclick="event.stopPropagation()">
+                        <span class="size-hint">${langData[currentLang].sizeHint}</span>
+                        ${sizes}
+                    </div>
+                    <button class="btn-gold"${out ? ' disabled' : ''} onclick="event.stopPropagation(); addFromCard(${p.id})">
+                        ${langData[currentLang].addBtn}
+                    </button>
+                </article>
+            `;
+        }
+
+        function catLabel(key) {
+            const c = (window.PERFUME_CATEGORIES || []).find(x => x.key === key);
+            return c ? (currentLang === 'ar' ? c.ar : c.en) : '';
+        }
+
+        /* نص الكاتيجوري للبحث: العربي والإنجليزي والـkey — عشان «عود» و«oud» يشتغلوا */
+        function catSearchText(key) {
+            const c = (window.PERFUME_CATEGORIES || []).find(x => x.key === key);
+            return c ? ((c.ar || '') + ' ' + (c.en || '') + ' ' + (c.key || '')) : String(key || '');
+        }
+
+        // بحث متسامح مع الأخطاء الإملائية البسيطة
+        function normalizeSearch(t) {
+            var s = String(t || '')
+                .toLowerCase()
+                .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+                .replace(/[أإآٱ]/g, 'ا')
+                .replace(/ى/g, 'ي')
+                .replace(/ة/g, 'ه')
+                .replace(/ؤ/g, 'و')
+                .replace(/ئ/g, 'ي')
+                .replace(/[^0-9a-z\u0600-\u06FF ]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            /* نشيل «ال» من أول كل كلمة: «العود» يلاقي «عود» */
+            return s.split(' ').map(function (w) {
+                return (w.length > 3 && w.indexOf('ال') === 0) ? w.slice(2) : w;
+            }).join(' ');
+        }
+
+        function editDistance(a, b) {
+            const m = a.length, n = b.length;
+            if (!m) return n;
+            if (!n) return m;
+            let prev = new Array(n + 1);
+            let cur = new Array(n + 1);
+            for (let j = 0; j <= n; j++) prev[j] = j;
+            for (let i = 1; i <= m; i++) {
+                cur[0] = i;
+                for (let j = 1; j <= n; j++) {
+                    const cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+                    cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+                }
+                const tmp = prev; prev = cur; cur = tmp;
+            }
+            return prev[n];
+        }
+
+        function fuzzyMatch(haystack, query) {
+            const q = normalizeSearch(query);
+            if (!q) return true;
+            const hay = normalizeSearch(haystack);
+            if (hay.indexOf(q) !== -1) return true;
+            const words = hay.split(' ').filter(Boolean);
+            const tokens = q.split(' ').filter(Boolean);
+            return tokens.every(function (tok) {
+                return words.some(function (w) {
+                    if (w.indexOf(tok) === 0) return true;
+                    if (tok.length < 3) return false;
+                    const allowed = tok.length <= 4 ? 1 : (tok.length <= 6 ? 2 : 3);
+                    if (Math.abs(w.length - tok.length) > allowed) return false;
+                    return editDistance(w, tok) <= allowed;
+                });
+            });
+        }
+
+        function renderShop() {
+            const grid = document.getElementById('fullProductGrid');
+            if (!grid) return;
+            const filtersEl = document.getElementById('shopFilters');
+            const cats = window.PERFUME_CATEGORIES || [{ key: 'all', ar: 'الكل', en: 'All' }];
+            const genders = window.PERFUME_GENDERS || [];
+            const allOn = shopCats.length === 0 && shopGenders.length === 0;
+
+            if (filtersEl) {
+                const allChip = `<button class="chip${allOn ? ' active' : ''}" onclick="setShopFilter('all')">${currentLang === 'ar' ? 'الكل' : 'All'}</button>`;
+                const catChips = cats.filter(c => c.key !== 'all').map(c =>
+                    `<button class="chip${shopCats.indexOf(c.key) !== -1 ? ' active' : ''}" onclick="setShopFilter('${c.key}')">${currentLang === 'ar' ? c.ar : c.en}</button>`
+                ).join('');
+                const genderChips = genders.map(g =>
+                    `<button class="chip chip-gender${shopGenders.indexOf(g.key) !== -1 ? ' active' : ''}" onclick="setShopGender('${g.key}')">${currentLang === 'ar' ? g.ar : g.en}</button>`
+                ).join('');
+                const gridBtn = `<button class="grid-toggle${shopGrid2 ? ' active' : ''}" id="gridToggle" onclick="toggleShopGrid()" title="${currentLang === 'ar' ? 'عدد العطور في السطر' : 'Items per row'}" aria-label="${currentLang === 'ar' ? 'تبديل عدد العطور في السطر' : 'Toggle items per row'}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></button>`;
+                filtersEl.innerHTML = `<div class="filter-row">${gridBtn}${allChip}${genderChips}${catChips}</div>`;
+                const rowEl = filtersEl.querySelector('.filter-row');
+                if (rowEl) {
+                    const markScrollable = function () {
+                        rowEl.classList.toggle('has-more', rowEl.scrollWidth > rowEl.clientWidth + 2);
+                    };
+                    markScrollable();
+                    if (!window.__shopRowBound) {
+                        window.__shopRowBound = true;
+                        window.addEventListener('resize', function () {
+                            const r = document.querySelector('#shopFilters .filter-row');
+                            if (r) r.classList.toggle('has-more', r.scrollWidth > r.clientWidth + 2);
+                        }, { passive: true });
+                    }
+                }
+            }
+
+            const searchEl = document.getElementById('shopSearch');
+            const q = (searchEl && searchEl.value ? searchEl.value : '').trim().toLowerCase();
+            const list = products.filter(p => {
+                const inCat = shopCats.length === 0 || shopCats.indexOf(p.cat) !== -1;
+                const inGender = shopGenders.length === 0 || shopGenders.indexOf(p.gender) !== -1;
+                const hay = p.name + ' ' + (p.latin || '') + ' ' + (p.notes || '') + ' ' + (p.notesEn || '') + ' ' + (p.descEn || '') + ' ' + catSearchText(p.cat);
+                return inCat && inGender && fuzzyMatch(hay, q);
+            });
+
+            grid.innerHTML = list.map(p => productCardHTML(p)).join('');
+            setupGridReveals(grid);
+
+            const countEl = document.getElementById('shopCount');
+            if (countEl) {
+                const one = langData[currentLang].countSingle || langData[currentLang].countOne;
+                const many = langData[currentLang].countPlural || langData[currentLang].countOne;
+                countEl.textContent = list.length + ' ' + (list.length === 1 ? one : many);
+            }
+
+            const emptyEl = document.getElementById('shopEmpty');
+            if (emptyEl) {
+                emptyEl.textContent = langData[currentLang].noResults;
+                emptyEl.style.display = list.length ? 'none' : 'block';
+            }
+        }
+
+        function setShopFilter(key) {
+            if (key === 'all') {
+                shopCats = [];
+                shopGenders = [];
+            } else {
+                const i = shopCats.indexOf(key);
+                if (i === -1) shopCats.push(key); else shopCats.splice(i, 1);
+            }
+            renderShop();
+        }
+
+        function setShopGender(key) {
+            // حريمي ورجالي متعارضين: اختيار واحد يلغي التاني، ولو مفيش اختيار يبقى الكل
+            shopGenders = shopGenders.indexOf(key) !== -1 ? [] : [key];
+            renderShop();
+        }
+
+        function openProduct(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            currentProduct = id;
+            const di = document.getElementById('detailImg');
+            const isNarrow = window.matchMedia('(max-width: 760px)').matches;
+            const wide = isNarrow ? p.img.replace('/products/d', '/wide/w') : p.img;
+            di.onerror = () => { di.onerror = null; di.src = p.img; };
+            di.src = wide;
+            document.querySelector('.detail-img').style.backgroundImage = `url('${p.img}')`;
+            document.getElementById('detailImg').alt = p.name;
+            document.getElementById('detailCat').textContent = catLabel(p.cat);
+            document.getElementById('detailTitle').textContent = currentLang === 'ar' ? p.name : (p.latin || p.name);
+            document.getElementById('detailLatin').textContent = currentLang === 'ar' ? (p.latin || '') : p.name;
+            detailQtyVal = 1;
+            document.getElementById('detailQty').textContent = '1';
+            renderDetailSizes();
+            updateDetailPrice();
+            const descTxt = (currentLang === 'en' ? (p.descEn || p.desc) : p.desc) || '';
+            const notesTxt = (currentLang === 'en' ? (p.notesEn || p.notes) : p.notes) || '';
+            document.getElementById('detailDesc').textContent = descTxt;
+            document.getElementById('detailNotes').innerHTML = '<span>' + langData[currentLang].notesLabel + '</span> ' + notesTxt;
+            const pOut = isOut(p);
+            const outBadge = document.getElementById('detailOut');
+            if (outBadge) {
+                outBadge.textContent = langData[currentLang].notAvailable;
+                outBadge.style.display = pOut ? 'inline-block' : 'none';
+                outBadge.style.position = 'static';
+                outBadge.style.margin = '0 0 12px';
+            }
+            const addBtn = document.getElementById('detailAdd');
+            addBtn.disabled = pOut;
+            const waBtn = document.getElementById('detailWa');
+            if (waBtn) waBtn.disabled = pOut;
+            document.getElementById('detailAdd').textContent = langData[currentLang].addBtn;
+            document.getElementById('detailWa').textContent = langData[currentLang].orderNow;
+            document.getElementById('detailOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderDetailSizes() {
+            const p = products.find(x => x.id === currentProduct);
+            const box = document.getElementById('detailSizes');
+            if (!p || !box) return;
+            const out = isOut(p);
+            const sel = chosenSize[p.id] || (out ? null : defaultSize(p));
+            box.innerHTML = `<span class="size-hint">${langData[currentLang].sizeHint}</span>` + [30, 50, 100].map(sz => {
+                const ok = !out && sizeAvailable(p, sz);
+                return `<button class="size-pill${String(sel) === String(sz) && ok ? ' active' : ''}${ok ? '' : ' disabled'}"${ok ? '' : ' disabled'} onclick="pickSize(${p.id}, ${sz})">${sz}</button>`;
+            }).join('');
+        }
+
+        function updateDetailPrice() {
+            const p = products.find(x => x.id === currentProduct);
+            if (!p) return;
+            const el = document.getElementById('detailPrice');
+            const cur = currentLang === 'ar' ? 'ج.م' : 'EGP';
+            const sel = chosenSize[p.id] || defaultSize(p);
+            if (sel) {
+                el.textContent = priceFor(p, sel) + ' ' + cur + ' · ' + sel + (currentLang === 'ar' ? ' مل' : ' ml');
+            } else {
+                el.textContent = defaultPrice(p) + ' ' + cur;
+            }
+        }
+
+        function detailQty(delta) {
+            detailQtyVal = Math.max(1, detailQtyVal + delta);
+            document.getElementById('detailQty').textContent = detailQtyVal;
+        }
+
+        function closeProduct() {
+            document.getElementById('detailOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function priceFor(p, size) {
+            if (p.sizes && p.sizes[size] && p.sizes[size].price) return p.sizes[size].price;
+            if (p.prices && p.prices[size]) return p.prices[size];
+            return p.price;
+        }
+
+        // الحجم متوفر؟ العطر نفسه لازم يكون متوفر والحجم كمان
+        function sizeAvailable(p, size) {
+            if (!p || p.available === false) return false;
+            if (p.sizes) return !!(p.sizes[size] && p.sizes[size].available !== false && p.sizes[size].price);
+            return true;
+        }
+
+        function anySizeAvailable(p) {
+            return [30, 50, 100].some(sz => sizeAvailable(p, sz));
+        }
+
+        // العطر كله غير متوفر لو الحالة false أو كل الأحجام مش متوفرة
+        function isOut(p) {
+            return !p || p.available === false || !anySizeAvailable(p);
+        }
+
+        function defaultSize(p) {
+            if (sizeAvailable(p, 100)) return 100;
+            return [30, 50, 100].find(x => sizeAvailable(p, x)) || null;
+        }
+
+        function defaultPrice(p) {
+            if (sizeAvailable(p, 100)) return priceFor(p, 100);
+            const sz = [30, 50, 100].find(x => sizeAvailable(p, x));
+            return sz ? priceFor(p, sz) : p.price;
+        }
+
+        function pickSize(id, size) {
+            const pp = products.find(x => x.id === id);
+            if (!pp || !sizeAvailable(pp, size)) return;
+            chosenSize[id] = size;
+            renderProducts();
+            if (currentProduct === id) { renderDetailSizes(); updateDetailPrice(); }
+        }
+
+        function addFromCard(id) {
+            if (!chosenSize[id]) {
+                alert(langData[currentLang].chooseSize);
+                return;
+            }
+            addToCartById(id, chosenSize[id], 1);
+        }
+
+        function addToCartById(id, size, qty) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            if (isOut(p)) { alert(langData[currentLang].perfumeOut); return; }
+            size = size || chosenSize[id];
+            if (!size) {
+                alert(langData[currentLang].chooseSize);
+                return;
+            }
+            if (!sizeAvailable(p, size)) { alert(langData[currentLang].sizeOut); return; }
+            addToCart(p, size, qty || 1);
+        }
+
+        // بيسجل الطلب ويجيب رقم الأوردر قبل ما نفتح واتساب
+        function localOrderRef() {
+            const d = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            return 'DP-' + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+        }
+
+        async function registerOrder(payload, btn) {
+            const ar = currentLang === 'ar';
+            const oldTxt = btn ? btn.innerText : '';
+            if (btn) { btn.disabled = true; btn.style.opacity = '0.65'; btn.innerText = ar ? 'بنسجل طلبك...' : 'Placing your order...'; }
+            let number = null;
+            try {
+                if (window.AuthState && window.AuthState.sendOrder) {
+                    const reply = await window.AuthState.sendOrder(payload);
+                    if (reply && reply.ok === true && reply.orderNumber) {
+                        number = String(reply.orderNumber);
+                    } else if (reply && reply.error === 'network') {
+                        // الشبكة قطعت قبل الرد: بنولّد رقم مرجعي ونبعت تاني في الخلفية
+                        number = localOrderRef();
+                        try { window.AuthState.sendOrder(Object.assign({}, payload, { orderNumber: number })); } catch (e) {}
+                    }
+                }
+            } catch (e) {}
+            if (!number) number = localOrderRef();
+            if (btn) { btn.disabled = false; btn.style.opacity = ''; btn.innerText = oldTxt; }
+            return number;
+        }
+
+        async function orderSingle() {
+            const p = products.find(x => x.id === currentProduct);
+            if (!p) return;
+            if (isOut(p)) { alert(langData[currentLang].perfumeOut); return; }
+            const size = chosenSize[p.id];
+            if (!size) { alert(langData[currentLang].chooseSize); return; }
+            if (!sizeAvailable(p, size)) { alert(langData[currentLang].sizeOut); return; }
+            if (!user) { closeProduct(); return toggleAuth(); }
+            const qty = detailQtyVal || 1;
+            const unit = priceFor(p, size);
+            const lineTotal = unit * qty;
+            const finalTotal = lineTotal + SHIPPING_FEE;
+
+            const orderNumber = await registerOrder({
+                name: user.name,
+                phone: user.phone,
+                address: user.address,
+                items: [{
+                    name: p.name,
+                    size: size + ' ml',
+                    sizeMl: Number(size),
+                    qty: qty,
+                    price: unit,
+                    unitPrice: unit,
+                    lineTotal: lineTotal
+                }],
+                itemsText: '1- ' + p.name + ' — ' + size + ' مل × ' + qty + ' = ' + lineTotal + ' ج.م',
+                subtotal: lineTotal,
+                shipping: SHIPPING_FEE,
+                total: finalTotal
+            }, document.getElementById('detailWa'));
+
+            const msg = `طلب جديد من: ${user.name}\nالهاتف: ${user.phone}\nالعنوان: ${user.address}\n\nالمنتجات:\n1- ${p.name} — ${size} مل × ${qty} = ${lineTotal} ج.م\n\nالمجموع الفرعي: ${lineTotal} ج.م\nرسوم التوصيل: ${SHIPPING_FEE} ج.م\nالإجمالي النهائي: ${finalTotal} ج.م\n\nرقم الطلب: ${orderNumber}`;
+
+            const url = `https://wa.me/201029521561?text=${encodeURIComponent(msg)}`;
+            location.href = url;
+        }
+
+        function pageFromHash() {
+            const h = (location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
+            if (h === 'products') return 'products';
+            if (h === 'about' || h === 'aboutfooter' || h === 'returns') return 'about';
+            return 'home';
+        }
+
+        function showPage(pageId, fromHash) {
+            document.querySelectorAll('.page-view').forEach(page => {
+                page.style.display = page.id === pageId + 'Page' ? 'block' : 'none';
+            });
+            /* تنقّل بين الصفحات: قفزة فورية لأول الصفحة بدل سكرول طويل بيحسّس البطء */
+            window.scrollTo(0, 0);
+
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+
+            updateDocumentTitle(pageId);
+
+            // تثبيت الصفحة في اللينك عشان الريفريش يفضل مكانه واللينك يبقى شيرابل
+            if (!fromHash) {
+                const target = '#' + pageId;
+                if (location.hash !== target) {
+                    try { history.pushState(null, '', target); }
+                    catch (e) { location.hash = pageId; }
+                }
+            }
+        }
+
+        function addToCart(p, size, qty) {
+            const unit = priceFor(p, size);
+            const line = cart.find(item => String(item.id) === String(p.id) && String(item.size) === String(size));
+            if (line) {
+                line.qty += qty;
+                line.price = unit;
+            } else {
+                cart.push({ id: p.id, name: p.name, latin: p.latin || '', size: size, price: unit, img: p.img, qty: qty });
+            }
+            saveCart();
+            updateCartUI();
+            showToast();
+        }
+
+        function saveCart() {
+            localStorage.setItem('dark_cart', JSON.stringify(cart));
+            syncCartToServer();
+        }
+
+        /* ===== السلة مربوطة بالرقم/الحساب =====
+           بتتحفظ على السيرفر بعد كل تغيير وبتتحمل أول ما يسجل دخول.
+           لو الإندبوينت لسه مش بيدعم عمليات السلة، كل حاجة بترجع null
+           والموقع بيكمل بالسلة المحلية زي ما هي (مفيش أي كسر). */
+        let cartSyncTimer = null;
+        let cartSyncedToServer = false;
+
+        function cartPhone() {
+            const u = user || (window.AuthState && window.AuthState.getUser()) || null;
+            return (u && u.phone) ? String(u.phone) : '';
+        }
+
+        function syncCartToServer() {
+            const phone = cartPhone();
+            if (!phone || !window.AuthState || !window.AuthState.cartSave) return;
+            clearTimeout(cartSyncTimer);
+            cartSyncTimer = setTimeout(function () {
+                window.AuthState.cartSave(phone, cart).then(function (reply) {
+                    if (reply && reply.ok === true) cartSyncedToServer = true;
+                });
+            }, 400);
+        }
+
+        function fillMissingImages() {
+            cart = cart.map(function (item) {
+                const p = products.find(function (x) { return String(x.id) === String(item.id); });
+                if (p) {
+                    if (!item.img) item.img = p.img;
+                    if (!item.latin) item.latin = p.latin || '';
+                }
+                return item;
+            });
+        }
+
+        // بتحمّل سلة الحساب أول ما يسجل دخول. لو رجعت null يبقى السيرفر لسه مش بيدعم السلة.
+        function loadServerCart() {
+            const phone = cartPhone();
+            if (!phone || !window.AuthState || !window.AuthState.cartLoad) return Promise.resolve(false);
+            return window.AuthState.cartLoad(phone).then(function (serverCart) {
+                if (!serverCart) return false;
+                const local = cart.slice();
+                serverCart.forEach(function (item) {
+                    const found = local.find(function (l) { return String(l.id) === String(item.id) && String(l.size) === String(item.size); });
+                    if (found) {
+                        found.qty = Math.max(Number(found.qty) || 1, item.qty);
+                        if (item.price) found.price = item.price;
+                    } else {
+                        local.push(item);
+                    }
+                });
+                cart = local;
+                fillMissingImages();
+                localStorage.setItem('dark_cart', JSON.stringify(cart));
+                updateCartUI();
+                // سلة الحساب فاضية والمحلي فيه حاجة (أول تسجيل على الجهاز) → نرفع المحلي على الرقم
+                if (!serverCart.length && cart.length) syncCartToServer();
+                return true;
+            });
+        }
+
+        function changeQty(index, delta) {
+            const item = cart[index];
+            if (!item) return;
+            item.qty = Math.max(1, (item.qty || 1) + delta);
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cur = currentLang === 'ar' ? 'ج.م' : 'EGP';
+            const ml = currentLang === 'ar' ? 'مل' : 'ml';
+            document.getElementById('cartCount').innerText = cart.reduce((s, i) => s + (i.qty || 1), 0);
+            const itemsCont = document.getElementById('cartItems');
+
+            if (cart.length === 0) {
+                itemsCont.innerHTML = `<p style="text-align:center; color:var(--text-muted); margin-top:60px;">${langData[currentLang].emptyCart}</p>`;
+            } else {
+                itemsCont.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <img src="${item.img}" alt="${item.name}" onerror="this.onerror=null;this.src='https://fetoohwahib.github.io/dark-perfume/images/p1.jpg'">
+                        <div class="item-info">
+                            <h4 style="font-size:1rem;">${currentLang === 'ar' ? item.name : (item.latin || item.name)}</h4>
+                            <p class="cart-size">${item.size} ${ml}</p>
+                            <p style="color:var(--gold-main); font-size:0.95rem; margin-top:3px;">${item.price} ${cur} × ${item.qty} = ${item.price * item.qty} ${cur}</p>
+                            <div class="qty-stepper">
+                                <button class="qty-btn" onclick="changeQty(${index}, -1)">−</button>
+                                <span>${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                            </div>
+                            <span class="item-remove" onclick="removeFromCart(${index})">${currentLang === 'ar' ? 'حذف' : 'Remove'}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const shipping = cart.length > 0 ? SHIPPING_FEE : 0;
+            const total = subtotal + shipping;
+
+            const footer = document.getElementById('cartFooter');
+            footer.innerHTML = `
+                <div class="price-row"><span>${currentLang === 'ar' ? 'المجموع الفرعي:' : 'Subtotal:'}</span> <span>${subtotal} ${cur}</span></div>
+                ${cart.length > 0 ? `<div class="price-row"><span>${currentLang === 'ar' ? 'رسوم التوصيل:' : 'Shipping Fee:'}</span> <span>${SHIPPING_FEE} ${cur}</span></div>` : ''}
+                <div class="price-row total"><span>${currentLang === 'ar' ? 'الإجمالي النهائي:' : 'Grand Total:'}</span> <span>${total} ${cur}</span></div>
+                <button class="btn-gold" style="width:100%; margin-top:20px; padding:15px;" onclick="checkout()">${langData[currentLang].checkoutBtn}</button>
+            `;
+        }
+
+        function toggleCart() {
+            document.getElementById('cartModal').classList.toggle('open');
+        }
+
+        function toggleAuth() {
+            const modal = document.getElementById('authModal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        /* زرار الحساب: لو داخل بيبقى أيقونة + الاسم، ولو خارج بيبقى الكلمة لوحدها */
+        var ACC_ICON = '<svg class="acc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20.2c0-4.1 3.4-6.5 7.5-6.5s7.5 2.4 7.5 6.5"></path></svg>';
+        function setLoginBtnLabel(txt) {
+            var b = document.getElementById('loginBtn');
+            if (!b) return;
+            var label = (txt == null) ? '' : String(txt);
+            var loginWord = (langData[currentLang] && langData[currentLang].login) || '';
+            if (!label || label === loginWord) { b.innerHTML = label; return; }
+            b.innerHTML = ACC_ICON + '<span class="acc-name"></span>';
+            var nm = b.querySelector('.acc-name');
+            if (nm) nm.textContent = label;
+        }
+
+        function handleUserButton() {
+            if (user) {
+                const ask = currentLang === 'ar' ? 'تسجيل الخروج من حسابك؟' : 'Sign out of your account?';
+                if (confirm(ask)) {
+                    if (window.AuthState) window.AuthState.logout();
+                    user = null;
+                    setLoginBtnLabel(langData[currentLang].login);
+                }
+                return;
+            }
+            toggleAuth();
+        }
+
+        async function login() {
+            const name = document.getElementById('userName').value.trim();
+            const phone = document.getElementById('userPhone').value.trim();
+            const emailEl = document.getElementById('registerEmail');
+            const email = emailEl ? emailEl.value.trim() : '';
+            const address = document.getElementById('userAddress').value.trim();
+            if(!name || !phone || !address) return alert(currentLang === 'ar' ? 'برجاء إدخال الاسم، رقم الهاتف، وعنوان التوصيل' : 'Please enter name, phone, and address');
+            if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return alert(currentLang === 'ar' ? 'البريد الإلكتروني غير صحيح' : 'Please enter a valid email address');
+            if(/[^\d\s\-\+\(\)]/.test(phone)) return alert(currentLang === 'ar' ? 'رقم الموبايل لازم يكون أرقام فقط من غير حروف' : 'Phone number must contain digits only');
+
+            // السيرفر بيقولنا لو الرقم ده مسجل قبل كده (حتى من جهاز تاني)
+            let reply = null;
+            if (window.AuthState && window.AuthState.sendLead) {
+                reply = await window.AuthState.sendLead({ name: name, phone: phone, email: email, address: address, source: 'index-checkout' });
+            }
+
+            if (reply && reply.duplicate) {
+                user = window.AuthState
+                    ? window.AuthState.setUser({
+                        name: reply.name || name,
+                        phone: reply.phone || phone,
+                        email: reply.email || email,
+                        address: reply.address || address
+                    })
+                    : { name: name, phone: phone, address: address, email: email };
+                alert(currentLang === 'ar' ? 'عندك حساب بالفعل بنفس الرقم — سجلنا دخولك عليه' : 'You already have an account with this number — we signed you in');
+            } else {
+                user = window.AuthState
+                    ? window.AuthState.setUser({ name: name, phone: phone, address: address, email: email })
+                    : { name: name, phone: phone, address: address, email: email };
+            }
+
+            setLoginBtnLabel(user.name || name);
+            await loadServerCart();
+            toggleAuth();
+        }
+
+        async function checkout() {
+            if(cart.length === 0) return alert(currentLang === 'ar' ? 'السلة فارغة' : 'Cart is empty');
+            if(!user) return toggleAuth();
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const total = subtotal + SHIPPING_FEE;
+            const orderItems = cart.map(function (item) {
+                const q = item.qty || 1;
+                return {
+                    name: item.name,
+                    size: item.size + ' ml',
+                    sizeMl: Number(item.size),
+                    qty: q,
+                    price: item.price,
+                    unitPrice: item.price,
+                    lineTotal: item.price * q
+                };
+            });
+            const itemsText = cart.map(function (item, i) {
+                return (i + 1) + '- ' + item.name + ' — ' + item.size + ' مل × ' + item.qty + ' = ' + (item.price * item.qty) + ' ج.م';
+            }).join(' | ');
+
+            const orderNumber = await registerOrder({
+                name: user.name,
+                phone: user.phone,
+                address: user.address,
+                items: orderItems,
+                itemsText: itemsText,
+                subtotal: subtotal,
+                shipping: SHIPPING_FEE,
+                total: total
+            }, document.querySelector('#cartFooter button.btn-gold'));
+
+            let finalMsg = `طلب جديد من: ${user.name}\nالهاتف: ${user.phone}\nالعنوان: ${user.address}\n\nالمنتجات:\n`;
+            cart.forEach((item, i) => {
+                finalMsg += `${i+1}- ${item.name} — ${item.size} مل × ${item.qty} = ${item.price * item.qty} ج.م\n`;
+            });
+            finalMsg += `\nالمجموع الفرعي: ${subtotal} ج.م\nرسوم التوصيل: ${SHIPPING_FEE} ج.م\nالإجمالي النهائي: ${total} ج.م\n\nرقم الطلب: ${orderNumber}`;
+
+            const url = `https://wa.me/201029521561?text=${encodeURIComponent(finalMsg)}`;
+            location.href = url;
+            clearTimeout(cartSyncTimer);
+            cart = [];
+            localStorage.setItem('dark_cart', JSON.stringify(cart));
+            updateCartUI();
+            toggleCart();
+            // السلة بتتفضى من الحساب كمان بعد إتمام الطلب
+            if (window.AuthState && window.AuthState.cartClear) window.AuthState.cartClear(user.phone);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            try { localStorage.setItem('dark_lang', currentLang); } catch (e) {}
+            applyLanguage();
+            renderProducts();
+            updateCartUI();
+        }
+
+        function applyLanguage() {
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langToggle').innerText = currentLang === 'ar' ? 'EN' : 'AR';
+            const mobileLangBtn = document.getElementById('mobileLangToggle');
+            if(mobileLangBtn) mobileLangBtn.innerText = currentLang === 'ar' ? 'Switch to English' : 'التحويل إلى العربية';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                // the header button shows the signed-in customer, not the label
+                if (el.id === 'loginBtn' && user) return;
+                const key = el.getAttribute('data-i18n');
+                if (langData[currentLang][key]) {
+                    el.innerHTML = langData[currentLang][key];
+                }
+            });
+
+            setLoginBtnLabel(user && user.name ? user.name : langData[currentLang].login);
+
+            const searchEl = document.getElementById('shopSearch');
+            if (searchEl) searchEl.placeholder = langData[currentLang].searchPlaceholder;
+
+            // placeholders / tooltips / aria labels
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const v = langData[currentLang][el.getAttribute('data-i18n-ph')];
+                if (v) el.setAttribute('placeholder', v);
+            });
+            document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                const v = langData[currentLang][el.getAttribute('data-i18n-title')];
+                if (v) el.setAttribute('title', v);
+            });
+            document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                const v = langData[currentLang][el.getAttribute('data-i18n-aria')];
+                if (v) el.setAttribute('aria-label', v);
+            });
+
+            updateDocumentTitle();
+            renderShop();
+        }
+
+        // عنوان التاب بيتغير حسب الصفحة واللغة
+        function updateDocumentTitle(pageId) {
+            const page = pageId || pageFromHash();
+            const key = page === 'products' ? 'titleProducts' : (page === 'about' ? 'titleAbout' : 'titleHome');
+            const t = langData[currentLang][key];
+            if (t) document.title = t;
+        }
+
+        init();
+    </script>
+<script src="ms.js" defer></script>
+<script src="micro.js" defer></script>
+</body>
+</html>
