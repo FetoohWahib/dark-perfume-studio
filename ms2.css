@@ -112,3 +112,8 @@ html.ms-light .p-head{border-bottom-color:rgba(20,17,12,.14)}
   .ms-grid .card:nth-child(3){display:none}
   .ms-copy--grid{gap:10px;padding:clamp(70px,11vh,120px) var(--pad) clamp(30px,6vh,60px)}
 }
+
+/* لما شبكة المنتجات تشتغل: الزجاجة تختفي والكلمة تخف */
+.ms-stage.is-grid .ms-bottle{opacity:0;transition:opacity .35s ease}
+.ms-stage.is-grid .ms-word{opacity:.45;transition:opacity .35s ease}
+.ms-copy--grid .ms-kicker{margin-bottom:0}
