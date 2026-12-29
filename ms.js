@@ -63,3 +63,10 @@
   read();
   if (reduce) { s = goal; paint(); }
 })();
+
+/* تصحيح العرض: خلفية كريمي وإلغاء بادينج الهوم تحت الهيدر */
+(function () {
+  var s = document.createElement('style');
+  s.textContent = 'html.ms-light body{background:#f4ece0}html.ms-light #homePage{padding-top:0}';
+  document.head.appendChild(s);
+})();
