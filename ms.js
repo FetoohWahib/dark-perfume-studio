@@ -1,3 +1,23 @@
+/* تحميل طبقة النظام + حقن مشهد المنتجات (عشان الـbuild الحالي) */
+(function () {
+  if (!document.querySelector('link[data-ms2]')) {
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'ms2.css';
+    l.setAttribute('data-ms2', '1'); document.head.appendChild(l);
+  }
+  if (!document.querySelector('script[data-ms2]')) {
+    var sc = document.createElement('script'); sc.src = 'ms2.js'; sc.defer = true;
+    sc.setAttribute('data-ms2', '1'); document.head.appendChild(sc);
+  }
+  var stage = document.querySelector('.ms-stage');
+  if (stage && !document.getElementById('featuredGrid')) {
+    var d = document.createElement('div');
+    d.className = 'ms-copy ms-copy--grid';
+    d.innerHTML = '<p class="ms-kicker">FEATURED · 03 ITEMS</p><h2 class="ms-line">اختار <em>عطرك</em></h2><div class="grid ms-grid" id="featuredGrid"></div>';
+    var three = stage.querySelector('.ms-copy--three');
+    stage.insertBefore(d, three || null);
+  }
+})();
+
 /* محرك واحد: السكرول بيحدد رقم، الرقم بيتهدّى، والزجاجة والنص والكلمة بيقروا منه */
 (function () {
   var root = document.getElementById('ms');
@@ -21,7 +41,7 @@
   function paint() {
     var n = copies.length;
     var p = s * n;
-    bottle.style.transform = 'translate3d(0,' + (-p * 6).toFixed(2) + 'vh,0) rotateY(' + (-9 + p * 12).toFixed(2) + 'deg) scale(' + (1 + p * 0.02).toFixed(3) + ')';
+    bottle.style.transform = 'translate3d(0,' + (-p * 6).toFixed(2) + 'vh,0) rotateX(var(--tilt-x,0deg)) rotateY(calc(' + (-9 + p * 12).toFixed(2) + 'deg + var(--tilt-y,0deg))) scale(' + (1 + p * 0.02).toFixed(3) + ')';
     word.style.transform = 'translate(-50%,-50%) translate3d(' + (-p * 4).toFixed(2) + 'vw,0,0)';
     blob.style.transform = 'translate(-50%,-50%) scale(' + (1 + p * 0.06).toFixed(3) + ')';
     var last = copies.length - 1;
@@ -50,8 +70,7 @@
   }
   function syncTheme() {
     var home = document.getElementById('homePage');
-    var onHome = !home || home.style.display !== 'none';
-    document.documentElement.classList.toggle('ms-light', onHome);
+    document.documentElement.classList.add('ms-light');
   }
   if (typeof window.showPage === 'function') {
     var _show = window.showPage;
@@ -62,11 +81,4 @@
   window.addEventListener('load', read);
   read();
   if (reduce) { s = goal; paint(); }
-})();
-
-/* تصحيح العرض: خلفية كريمي وإلغاء بادينج الهوم تحت الهيدر */
-(function () {
-  var s = document.createElement('style');
-  s.textContent = 'html.ms-light body{background:#f4ece0}html.ms-light #homePage{padding-top:0}';
-  document.head.appendChild(s);
 })();
