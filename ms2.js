@@ -3,6 +3,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touch = window.matchMedia && window.matchMedia('(hover: none)').matches;
   var MAXX = 9, MAXY = 12;
+  document.documentElement.classList.add('ms-js');
 
   function bindCard(card) {
     if (card.dataset.tilt === '1') return;
@@ -23,12 +24,48 @@
     }, { passive: true });
   }
 
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var card = en.target;
+      io.unobserve(card);
+      card.classList.add('is-in');
+      setTimeout(function () { card.style.removeProperty('--i'); }, 900);
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }) : null;
+
   function scan(root) {
-    [].forEach.call((root || document).querySelectorAll('.card'), bindCard);
+    var scope = root || document;
+    var grids = scope.querySelectorAll('#fullProductGrid, #featuredGrid');
+    [].forEach.call(grids, function (g) {
+      [].forEach.call(g.querySelectorAll('.card'), function (c, i) {
+        bindCard(c);
+        if (!io || c.classList.contains('is-in')) return;
+        c.style.setProperty('--i', (i % 6));
+        io.observe(c);
+      });
+    });
+    [].forEach.call(scope.querySelectorAll('.ms-grid .card'), function (c, i) {
+      bindCard(c);
+      if (!c.style.getPropertyValue('--i')) c.style.setProperty('--i', i % 3);
+    });
   }
-  scan();
-  var grid = document.getElementById('featuredGrid');
-  if (grid && window.MutationObserver) new MutationObserver(function () { scan(grid); }).observe(grid, { childList: true });
+  scan(document);
+
+  ['featuredGrid', 'fullProductGrid'].forEach(function (id) {
+    var g = document.getElementById(id);
+    if (g && window.MutationObserver) new MutationObserver(function () { scan(g); }).observe(g, { childList: true });
+  });
+
+  /* شبكة أمان: مفيش كارت يفضل مخفي */
+  function rescue() {
+    [].forEach.call(document.querySelectorAll('.card:not(.is-in)'), function (c) {
+      var r = c.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) c.classList.add('is-in');
+    });
+  }
+  setTimeout(rescue, 1600);
+  window.addEventListener('scroll', function () { setTimeout(rescue, 60); }, { passive: true });
 
   /* إمالة الزجاجة في الهيرو مع الماوس */
   var bottle = document.querySelector('.ms-bottle');
