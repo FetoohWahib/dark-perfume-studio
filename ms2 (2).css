@@ -1,0 +1,314 @@
+/* ===== نظام الموقع كله: كريمي + حبر + أكسنت دهبي واحد ===== */
+html.ms-light{background:#f4ece0}
+html.ms-light body{background:#f4ece0;color:#14110c}
+html.ms-light .page-view{background:transparent}
+html.ms-light #homePage{padding-top:0}
+
+/* الهيدر */
+html.ms-light #mainHeader{background:rgba(244,236,224,.86);backdrop-filter:blur(10px);border-bottom-color:rgba(20,17,12,.10)}
+html.ms-light #mainHeader .logo-text,
+html.ms-light #mainHeader .nav-menu a,
+html.ms-light #mainHeader .action-btn,
+html.ms-light #mainHeader .cart-trigger{color:#14110c}
+html.ms-light #mainHeader .action-btn{border-color:rgba(20,17,12,.22)}
+html.ms-light #mainHeader .nav-menu a.active{border-bottom-color:#c9a227}
+html.ms-light #mainHeader .cart-count{background:#c9a227;color:#fff}
+
+/* العناوين والنصوص */
+html.ms-light .section-title,
+html.ms-light h1,html.ms-light h2,html.ms-light h3{color:#14110c}
+html.ms-light .section-subtitle,
+html.ms-light .card-latin,
+html.ms-light .detail-notes,
+html.ms-light p{color:rgba(20,17,12,.62)}
+
+/* صفحة العطور */
+html.ms-light #productsPage{padding-top:clamp(90px,12vh,140px);background:transparent}
+html.ms-light .shop-bar,
+html.ms-light .grid-toggle,
+html.ms-light .filter-chip{border-color:rgba(20,17,12,.16);color:rgba(20,17,12,.6);background:transparent}
+html.ms-light .filter-chip.active,
+html.ms-light .grid-toggle.active{border-color:#c9a227;color:#c9a227}
+
+/* الكروت: أسطح فاتحة + مشهد 3D */
+html.ms-light .card{
+  background:#fffdf8;border:1px solid rgba(20,17,12,.10);border-radius:18px;
+  padding:clamp(10px,1.2vw,16px);
+  box-shadow:0 24px 50px -34px rgba(50,35,0,.45);
+  transform-style:preserve-3d;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--ty,0px),0);
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
+  will-change:transform;
+}
+html.ms-light .card:hover{box-shadow:0 36px 70px -34px rgba(50,35,0,.55)}
+html.ms-light .card-img-wrapper{border-radius:12px;overflow:hidden;background:#f7f1e6;transform:translateZ(26px)}
+html.ms-light .card-img{transform:translateZ(0) scale(1);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+html.ms-light .card:hover .card-img{transform:scale(1.05)}
+html.ms-light .card-title{color:#14110c;transform:translateZ(18px)}
+html.ms-light .card-latin{color:rgba(20,17,12,.45);transform:translateZ(14px)}
+html.ms-light .card-price{color:#14110c;font-weight:900;transform:translateZ(20px)}
+html.ms-light .size-row{transform:translateZ(12px)}
+html.ms-light .size-pill{border-color:rgba(20,17,12,.18);color:rgba(20,17,12,.65)}
+html.ms-light .size-pill.active{border-color:#c9a227;color:#c9a227}
+html.ms-light .btn-gold{background:#14110c;color:#fdf8ee;border-color:#14110c;transform:translateZ(22px)}
+html.ms-light .btn-gold:hover{background:#000}
+html.ms-light .badge-out{background:rgba(20,17,12,.85);color:#fdf8ee}
+
+/* لمعة دهبي بتمشي على الكارت مع الماوس */
+html.ms-light .card::after{
+  content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;z-index:2;
+  background:radial-gradient(220px 220px at var(--mx,50%) var(--my,50%),rgba(201,162,39,.18),transparent 65%);
+  opacity:0;transition:opacity .3s ease;
+}
+html.ms-light .card:hover::after{opacity:1}
+
+/* السلة والمودالات */
+html.ms-light .modal,
+html.ms-light .auth-modal{background:#f7f0e4;color:#14110c;border-color:rgba(20,17,12,.12)}
+html.ms-light .modal-header{border-bottom-color:rgba(20,17,12,.12)}
+html.ms-light .modal-header h3{color:#14110c}
+html.ms-light .cart-items,
+html.ms-light .cart-footer{color:#14110c}
+html.ms-light .close-btn{color:#14110c}
+html.ms-light .auth-container{background:#f7f0e4}
+html.ms-light .auth-container input{background:#fffdf8;border-color:rgba(20,17,12,.18);color:#14110c}
+html.ms-light .auth-container input::placeholder{color:rgba(20,17,12,.4)}
+html.ms-light #toast{background:#14110c;color:#fdf8ee}
+html.ms-light .wa-float{background:#14110c}
+
+/* الفوتر */
+html.ms-light footer{background:transparent;color:rgba(20,17,12,.6);border-top-color:rgba(20,17,12,.12)}
+html.ms-light footer a{color:rgba(20,17,12,.7)}
+
+@media (prefers-reduced-motion:reduce){
+  html.ms-light .card{transition:none}
+}
+
+/* أدوات صفحة العطور على الكريمي */
+html.ms-light .shop-search{color:#14110c;border-bottom-color:rgba(20,17,12,.22)}
+html.ms-light .shop-search::placeholder{color:rgba(20,17,12,.38)}
+html.ms-light .chip{border-color:rgba(20,17,12,.16);color:rgba(20,17,12,.62)}
+html.ms-light .chip:hover{border-color:#14110c;color:#14110c}
+html.ms-light .chip.active{border-color:#c9a227;color:#c9a227}
+html.ms-light .grid-toggle{border-color:rgba(20,17,12,.16);color:rgba(20,17,12,.6)}
+html.ms-light .grid-toggle.active{border-color:#c9a227;color:#c9a227}
+html.ms-light .shop-count{color:rgba(20,17,12,.45)}
+html.ms-light .shop-empty{color:rgba(20,17,12,.5)}
+html.ms-light .p-head span{color:rgba(20,17,12,.55)}
+html.ms-light .p-head .p-num{color:#14110c}
+html.ms-light .p-head{border-bottom-color:rgba(20,17,12,.14)}
+
+/* مشهد شبكة المنتجات جوه الكانفس (بيتحمّل من ms2.css عشان يغلب ستايل الصفحة) */
+.ms-copy--grid{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(14px,2.6vh,30px);padding:clamp(90px,13vh,150px) var(--pad) clamp(40px,7vh,80px);z-index:4}
+.ms-copy--grid .ms-line{font-size:clamp(26px,4.4vw,58px)}
+.ms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);width:min(88vw,860px)}
+.ms-grid .card{padding:clamp(8px,1vw,14px);max-height:min(46vh,420px)}
+.ms-grid .card-img-wrapper{max-height:min(26vh,230px);overflow:hidden}
+.ms-grid .card-img{height:100%;object-fit:cover}
+.ms-grid .card-title,.ms-grid .card-price{font-size:clamp(13px,1.2vw,17px)}
+@media (max-width:992px){
+  .ms-grid{grid-template-columns:repeat(2,minmax(0,1fr));width:92vw;gap:8px}
+  .ms-grid .card:nth-child(3){display:none}
+  .ms-copy--grid{gap:10px;padding:clamp(70px,11vh,120px) var(--pad) clamp(30px,6vh,60px)}
+}
+
+/* لما شبكة المنتجات تشتغل: الزجاجة تختفي والكلمة تخف */
+.ms-stage.is-grid .ms-bottle{opacity:0;transition:opacity .35s ease}
+.ms-stage.is-grid .ms-word{opacity:.45;transition:opacity .35s ease}
+.ms-copy--grid .ms-kicker{margin-bottom:0}
+
+/* ============================================================
+   امتداد النظام على باقي الموقع: تفاصيل العطر · درج السلة ·
+   عن المتجر · الفوتر · وعمق أكتر للكروت
+   ============================================================ */
+html.ms-light{
+  --ms-paper:#f4ece0; --ms-card:#fffdf8; --ms-ink:#14110c;
+  --ms-ink2:rgba(20,17,12,.62); --ms-ink3:rgba(20,17,12,.42);
+  --ms-hair:rgba(20,17,12,.10); --ms-hair2:rgba(20,17,12,.07);
+  --ms-gold:#c9a227;
+}
+
+/* ---------- 1) تفاصيل العطر ---------- */
+html.ms-light .detail-overlay{
+  background:rgba(38,29,14,.40);
+  -webkit-backdrop-filter:blur(16px) saturate(1.04);
+  backdrop-filter:blur(16px) saturate(1.04);
+}
+html.ms-light .detail-card{
+  background:var(--ms-card); border:1px solid var(--ms-hair); border-radius:26px;
+  box-shadow:0 70px 140px -60px rgba(50,35,0,.62), 0 1px 0 rgba(255,255,255,.85) inset;
+  overflow:hidden;
+}
+html.ms-light .detail-overlay.open .detail-card{animation:msModalIn .52s cubic-bezier(.22,1,.36,1) both}
+@keyframes msModalIn{from{opacity:0;transform:translateY(16px) scale(.986)}to{opacity:1;transform:none}}
+html.ms-light .detail-img{
+  background:linear-gradient(158deg,#fbf6ec 0%,#f1e8d8 100%);
+  border-inline-end:1px solid var(--ms-hair2);
+  border-bottom-color:var(--ms-hair2);
+}
+html.ms-light .detail-img img{border-radius:16px}
+html.ms-light .detail-cat{color:var(--ms-gold)}
+html.ms-light .detail-title{color:var(--ms-ink)}
+html.ms-light .detail-latin{color:var(--ms-ink3)}
+html.ms-light .detail-price{color:var(--ms-ink);font-weight:500;letter-spacing:.06em}
+html.ms-light .detail-desc{color:var(--ms-ink2)}
+html.ms-light .detail-notes{color:var(--ms-ink3)}
+html.ms-light .detail-actions{border-top-color:var(--ms-hair)}
+html.ms-light .detail-close{color:var(--ms-ink);opacity:.55}
+html.ms-light .detail-close:hover{color:var(--ms-gold);opacity:1}
+html.ms-light .qty-stepper{
+  border-color:var(--ms-hair); border-radius:999px; overflow:hidden; background:#faf5ea;
+}
+html.ms-light .qty-stepper .qty-btn{color:var(--ms-ink)}
+html.ms-light .qty-stepper .qty-btn:hover{color:var(--ms-gold)}
+html.ms-light .detail-actions .action-btn{
+  border-color:rgba(20,17,12,.22); color:var(--ms-ink); border-radius:999px;
+}
+html.ms-light .detail-actions .action-btn:hover{border-color:var(--ms-gold);color:var(--ms-gold)}
+html.ms-light .detail-actions .btn-gold,
+html.ms-light .cart-footer .btn-gold,
+html.ms-light .auth-container .btn-gold{border-radius:999px}
+html.ms-light .detail-actions .btn-gold{box-shadow:0 18px 34px -22px rgba(20,17,12,.9)}
+
+@media (max-width:992px){
+  html.ms-light .detail-overlay{align-items:flex-end;padding:0}
+  html.ms-light .detail-card{
+    border-radius:24px 24px 0 0;border-bottom:0;max-height:92vh;
+    box-shadow:0 -40px 100px -40px rgba(50,35,0,.55);
+  }
+  html.ms-light .detail-card::before{
+    content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);
+    width:44px;height:4px;border-radius:99px;background:rgba(20,17,12,.16);z-index:3;
+  }
+  html.ms-light .detail-img img{max-height:32vh;border-radius:0}
+  html.ms-light .detail-body{padding-top:clamp(16px,4vw,26px)}
+}
+
+/* ---------- 2) درج السلة ---------- */
+html.ms-light #cartModal{
+  background:#fbf6ec;border-inline-start:1px solid var(--ms-hair);
+  box-shadow:-46px 0 110px -55px rgba(50,35,0,.55);
+}
+html.ms-light #cartModal .modal-header{
+  background:rgba(251,246,236,.92);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom-color:var(--ms-hair);
+}
+html.ms-light #cartModal .modal-header h3{color:var(--ms-ink)}
+html.ms-light #cartModal .close-btn{color:var(--ms-ink);opacity:.55}
+html.ms-light #cartModal .close-btn:hover{color:var(--ms-gold);opacity:1}
+html.ms-light .cart-item{border-bottom-color:var(--ms-hair2);grid-template-columns:72px 1fr}
+html.ms-light .cart-item img{border-radius:14px;background:#f1e8d8}
+html.ms-light .cart-item .item-info h4{color:var(--ms-ink)}
+html.ms-light .cart-size{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ms-ink3);margin:2px 0 0;
+}
+html.ms-light .item-remove{
+  display:inline-block;margin-top:8px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ms-ink3);
+  border-bottom:1px solid transparent;cursor:pointer;transition:color .25s,border-color .25s;
+}
+html.ms-light .item-remove:hover{color:#a4442f;border-bottom-color:rgba(164,68,47,.4)}
+html.ms-light .cart-footer{
+  background:linear-gradient(0deg,#fbf6ec 55%,rgba(251,246,236,.94));
+  border-top-color:var(--ms-hair);
+}
+html.ms-light .price-row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  color:var(--ms-ink2);padding:5px 0;
+}
+html.ms-light .price-row.total{
+  color:var(--ms-ink);font-size:14px;font-weight:500;
+  border-top:1px solid var(--ms-hair);margin-top:10px;padding-top:13px;
+}
+html.ms-light .price-row.total span:last-child{color:var(--ms-gold)}
+html.ms-light #cartItems > p{color:var(--ms-ink3)!important}
+
+/* ---------- 3) عن المتجر ---------- */
+html.ms-light #aboutPage .about-card{
+  background:var(--ms-card);border:1px solid var(--ms-hair);border-radius:20px;
+  padding:clamp(20px,2.6vw,34px);margin:0 0 clamp(12px,1.6vw,18px);max-width:none;
+  box-shadow:0 26px 56px -42px rgba(50,35,0,.45);
+  transition:box-shadow .4s ease,transform .4s cubic-bezier(.22,1,.36,1);
+}
+html.ms-light #aboutPage .about-card:hover{
+  box-shadow:0 34px 70px -44px rgba(50,35,0,.55);transform:translateY(-2px);
+}
+html.ms-light .about-card h3{color:var(--ms-gold);letter-spacing:.18em}
+html.ms-light .about-card p{color:var(--ms-ink2);font-size:15px;margin-bottom:12px}
+html.ms-light .about-card p:last-child{margin-bottom:0}
+html.ms-light .about-card strong{color:var(--ms-ink)}
+html.ms-light .about-card a.num{color:var(--ms-ink);border-bottom:1px solid rgba(201,162,39,.5)}
+html.ms-light .section-subtitle{color:var(--ms-ink3)}
+
+/* ---------- 4) الفوتر ---------- */
+html.ms-light #aboutFooter{
+  background:linear-gradient(180deg,rgba(239,229,213,0) 0%,#efe5d5 100%);
+  border-top:1px solid var(--ms-hair);
+  margin-top:clamp(40px,6vw,86px);
+}
+html.ms-light #aboutFooter .footer-col h3{color:var(--ms-gold);letter-spacing:.2em}
+html.ms-light #aboutFooter .footer-col p,
+html.ms-light #aboutFooter .footer-col a{color:var(--ms-ink2)}
+html.ms-light #aboutFooter .footer-col a{position:relative;transition:color .25s ease}
+html.ms-light #aboutFooter .footer-col a::after{
+  content:"";position:absolute;inset-inline-start:0;bottom:2px;height:1px;width:0;
+  background:var(--ms-gold);transition:width .3s cubic-bezier(.22,1,.36,1);
+}
+html.ms-light #aboutFooter .footer-col a:hover{color:var(--ms-ink)}
+html.ms-light #aboutFooter .footer-col a:hover::after{width:100%}
+html.ms-light #aboutFooter .footer-bottom{border-top-color:var(--ms-hair2)}
+html.ms-light #aboutFooter .footer-bottom p{color:var(--ms-ink3)}
+
+/* ---------- 5) عمق أكتر للكروت: دخول مع السكرول + لمعة أقوى ---------- */
+html.ms-js .card{opacity:0;--ty:22px}
+html.ms-js .ms-grid .card{opacity:1;--ty:0px}
+html.ms-js .card.is-in{opacity:1;--ty:0px}
+html.ms-js .card.is-in{transition-delay:calc(var(--i,0) * 40ms)}
+@keyframes msGridIn{from{opacity:0}to{opacity:1}}
+.ms-stage.is-grid .ms-grid .card{animation:msGridIn .55s ease both;animation-delay:calc(var(--i,0) * 80ms)}
+html.ms-light .card{box-shadow:0 26px 54px -34px rgba(50,35,0,.42),0 1px 0 rgba(255,255,255,.9) inset}
+html.ms-light .card:hover{
+  box-shadow:0 44px 84px -36px rgba(50,35,0,.55),0 1px 0 rgba(255,255,255,.9) inset;
+}
+html.ms-light .card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  box-shadow:inset 0 0 0 1px rgba(201,162,39,0);
+  transition:box-shadow .4s ease;
+}
+html.ms-light .card:hover::before{box-shadow:inset 0 0 0 1px rgba(201,162,39,.45)}
+html.ms-light .card::after{
+  background:
+    radial-gradient(240px 240px at var(--mx,50%) var(--my,50%),rgba(201,162,39,.22),transparent 62%),
+    linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 62%);
+  background-position:0 0, calc(var(--mx,50%) - 40%) 0;
+  background-size:auto, 240% 100%;
+  mix-blend-mode:soft-light;
+  opacity:0;transition:opacity .35s ease;
+}
+html.ms-light .card:hover::after{opacity:1}
+html.ms-light .card-img-wrapper{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+html.ms-light .card:hover .card-img-wrapper{transform:translateZ(34px)}
+@media (prefers-reduced-motion:reduce){
+  html.ms-js .card,html.ms-js .card.is-in{opacity:1;--ty:0px;transition-delay:0ms}
+  html.ms-light .detail-overlay.open .detail-card{animation:none}
+  .ms-stage.is-grid .ms-grid .card{animation:none}
+}
+
+/* ---------- 6) تظبيقات عربية + لمسات ---------- */
+html[lang="ar"] .about-card h3,
+html[lang="ar"] #aboutFooter .footer-col h3{
+  font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;letter-spacing:0;
+}
+html.ms-light .wa-float{
+  border-radius:999px;border-color:transparent;
+  box-shadow:0 16px 32px -18px rgba(20,17,12,.75);
+}
+@media (max-width:992px){
+  html.ms-light .detail-card::before{
+    background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(20,17,12,.10);
+  }
+}
