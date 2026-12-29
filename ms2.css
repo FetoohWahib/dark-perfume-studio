@@ -97,3 +97,18 @@ html.ms-light .shop-empty{color:rgba(20,17,12,.5)}
 html.ms-light .p-head span{color:rgba(20,17,12,.55)}
 html.ms-light .p-head .p-num{color:#14110c}
 html.ms-light .p-head{border-bottom-color:rgba(20,17,12,.14)}
+
+/* مشهد شبكة المنتجات جوه الكانفس (بيتحمّل من ms2.css عشان يغلب ستايل الصفحة) */
+.ms-copy--grid{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(14px,2.6vh,30px);padding:clamp(90px,13vh,150px) var(--pad) clamp(40px,7vh,80px);z-index:4}
+.ms-copy--grid .ms-line{font-size:clamp(26px,4.4vw,58px)}
+.ms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);width:min(88vw,860px)}
+.ms-grid .card{padding:clamp(8px,1vw,14px);max-height:min(46vh,420px)}
+.ms-grid .card-img-wrapper{max-height:min(26vh,230px);overflow:hidden}
+.ms-grid .card-img{height:100%;object-fit:cover}
+.ms-grid .card-title,.ms-grid .card-price{font-size:clamp(13px,1.2vw,17px)}
+@media (max-width:992px){
+  .ms-grid{grid-template-columns:repeat(2,minmax(0,1fr));width:92vw;gap:8px}
+  .ms-grid .card:nth-child(3){display:none}
+  .ms-copy--grid{gap:10px;padding:clamp(70px,11vh,120px) var(--pad) clamp(30px,6vh,60px)}
+}
